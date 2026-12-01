@@ -189,3 +189,77 @@
   to = "/zellige-marocain/etude-scientifique/:splat"
   status = 301
   force = true
+
+# Permanent HTTP redirects for legacy zellige language URLs.
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-ar"
+  to = "/zellige-marocain/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-ar/"
+  to = "/zellige-marocain/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-ar/index.html"
+  to = "/zellige-marocain/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-fr"
+  to = "/zellige-marocain/fr/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-fr/"
+  to = "/zellige-marocain/fr/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-fr/index.html"
+  to = "/zellige-marocain/fr/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-en"
+  to = "/zellige-marocain/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-en/"
+  to = "/zellige-marocain/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-en/index.html"
+  to = "/zellige-marocain/en/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-es"
+  to = "/zellige-marocain/es/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-es/"
+  to = "/zellige-marocain/es/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/zellige-marocain-preuves-es/index.html"
+  to = "/zellige-marocain/es/"
+  status = 301
+  force = true

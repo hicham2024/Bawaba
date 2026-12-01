@@ -74,6 +74,7 @@ console.log('Metadata, H1, schema, image extraction and proxy transformation che
 const robots=await readFile(new URL('robots.txt',root),'utf8');
 assert.match(robots,/^Sitemap:\s*https:\/\/bawaba\.eu\/sitemap\.xml\s*$/m);
 const groups=[
+ {ar:'/',fr:'/fr/',en:'/en/',es:'/es/'},
  {ar:'/zellige-marocain/',fr:'/zellige-marocain/fr/',en:'/zellige-marocain/en/',es:'/zellige-marocain/es/'},
  {ar:'/ceuta-melilla/',fr:'/ceuta-melilla/fr/',en:'/ceuta-melilla/en/',es:'/ceuta-melilla/es/'},
  {ar:'/unesco-rayonnement-maroc/',fr:'/unesco-rayonnement-maroc/fr/'}
@@ -89,5 +90,15 @@ for(const group of groups){
   }
  }
 }
-assert.ok(!/<link\b[^>]*hreflang=/i.test(home),'Client-side homepage translations must not be declared as static alternate URLs');
 console.log('Robots sitemap declaration and reciprocal hreflang checks passed.');
+
+const {titles}=await import('./home-translations.mjs');
+for(const lang of ['fr','en','es']){
+ const html=await readFile(new URL(lang+'/index.html',root),'utf8');
+ assert.equal((html.match(/<article class="result-card"/g)||[]).length,cards.length,'Localized catalogue must keep all cards');
+ for(const [attrs,code] of [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].map(m=>[m[1],m[2]]))if(!/\bsrc=|\btype=/i.test(attrs))new Script(code);
+ assert.ok(!html.includes('catalogueTranslations[uiLang][n]'),'Position-based translation must be removed');
+ for(const [url,title] of Object.entries(titles[lang]))assert.ok(html.includes(title.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')),'Missing title '+lang+' '+url);
+ assert.ok(urls.includes('https://bawaba.eu/'+lang+'/'));
+}
+console.log('Static homepage translations and catalogue checks passed.');

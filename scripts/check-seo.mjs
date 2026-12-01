@@ -69,3 +69,25 @@ assert.match(enriched,/<h3 class="seo-original-h2">Detail<\/h3>/);
 assert.ok(enriched.includes('const x="<h1>Do not alter</h1>";'),'Application markup strings must be preserved');
 assert.equal(normalizeOutline(normalizeOutline(example)),normalizeOutline(example),'Outline transform must be idempotent');
 console.log('Metadata, H1, schema, image extraction and proxy transformation checks passed.');
+
+
+const robots=await readFile(new URL('robots.txt',root),'utf8');
+assert.match(robots,/^Sitemap:\s*https:\/\/bawaba\.eu\/sitemap\.xml\s*$/m);
+const groups=[
+ {ar:'/zellige-marocain/',fr:'/zellige-marocain/fr/',en:'/zellige-marocain/en/',es:'/zellige-marocain/es/'},
+ {ar:'/ceuta-melilla/',fr:'/ceuta-melilla/fr/',en:'/ceuta-melilla/en/',es:'/ceuta-melilla/es/'},
+ {ar:'/unesco-rayonnement-maroc/',fr:'/unesco-rayonnement-maroc/fr/'}
+];
+for(const group of groups){
+ for(const [lang,p] of Object.entries(group)){
+  const html=await readFile(new URL(p.slice(1)+'index.html',root),'utf8');
+  assert.equal(html.match(/<html\b[^>]*\blang=["']([^"']+)/i)?.[1],lang,'Language mismatch: '+p);
+  const links=[...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)];
+  assert.equal(links.length,Object.keys(group).length+1,'Hreflang count: '+p);
+  for(const [code,target] of Object.entries({...group,'x-default':group.ar})){
+   assert.ok(links.some(m=>m[1]===code && m[2]==='https://bawaba.eu'+target),'Missing reciprocal hreflang: '+p+' '+code);
+  }
+ }
+}
+assert.ok(!/<link\b[^>]*hreflang=/i.test(home),'Client-side homepage translations must not be declared as static alternate URLs');
+console.log('Robots sitemap declaration and reciprocal hreflang checks passed.');

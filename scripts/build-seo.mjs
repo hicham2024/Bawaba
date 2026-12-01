@@ -10,6 +10,16 @@ paths.push('/opinions/sahara-2797-draft-2026/');
 paths = [...new Set(paths)].sort();
 const standalone = new Map([['/','/index.html'],['/contact','/contact.html']]);
 export const outputPath = p => `${root}${standalone.get(p) || (p.endsWith('/') ? p+'index.html' : p)}`;
+const languageGroups = [
+  {ar:'/zellige-marocain/',fr:'/zellige-marocain/fr/',en:'/zellige-marocain/en/',es:'/zellige-marocain/es/'},
+  {ar:'/ceuta-melilla/',fr:'/ceuta-melilla/fr/',en:'/ceuta-melilla/en/',es:'/ceuta-melilla/es/'},
+  {ar:'/unesco-rayonnement-maroc/',fr:'/unesco-rayonnement-maroc/fr/'}
+];
+for (const group of languageGroups) {
+  for (const p of Object.values(group)) {
+    if (!paths.includes(p)) throw new Error('Missing translation in sitemap: '+p);
+  }
+}
 const summaries=[];
 for (const path of paths) {
  if (proxy.has(path)) continue;
@@ -18,6 +28,15 @@ for (const path of paths) {
  let html=await readFile(file,'utf8');
  const type = path==='/' ? 'CollectionPage' : path==='/about/' ? 'AboutPage' : path==='/contact' ? 'ContactPage' : path==='/livres.html'||path==='/opinions/' ? 'CollectionPage' : 'Article';
  html=enrichHtml(html,path,type);
+ const group = languageGroups.find(g=>Object.values(g).includes(path));
+ if (group || path==='/') {
+  html=html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i,head=>{
+   head=head.replace(/<link\b[^>]*\bhreflang\s*=\s*["'][^"']+["'][^>]*>/gi,'');
+   if (!group) return head; // Homepage query translations are client-side only.
+   const links=Object.entries({...group,'x-default':group.ar}).map(([lang,p])=>'<link rel="alternate" hreflang="'+lang+'" href="'+origin+p+'">').join('\n');
+   return head.replace(/<\/head>/i,links+'\n</head>');
+  });
+ }
  if (path==='/') {
   // Information-bearing catalogue pictures get the adjacent publication title.
   html=html.replace(/<article class="result-card"[\s\S]*?<\/article>/g,card=>{

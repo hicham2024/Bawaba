@@ -56,11 +56,10 @@ export function localizeHome(source,lang){
  }));
  html=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>|[^<]+/gi,chunk=>{
   if(/^<(script|style)\b/i.test(chunk))return chunk;
-  if(chunk.startsWith('<'))return chunk.replace(/\b(aria-label|title|placeholder|alt)="([^"]*)"/g,(m,k,v)=>k+'="'+escape(trans(v))+'"');
+  if(chunk.startsWith('<'))return chunk.replace(/\b(aria-label|title|placeholder|alt)="([^"]*)"/g,(m,k,v)=>trans(v)===v?m:k+'="'+escape(trans(v))+'"');
   const t=chunk.trim();return t&&trans(t)!==t?chunk.replace(t,escape(trans(t))):chunk;
  });
  html=html.replace(/\/livres\.html\?lang=ar/g,'/livres.html?lang='+lang).replace(/<a class="brand" href="\/"/,'<a class="brand" href="'+homePaths[lang]+'"');
- html=html.replace(/(<select[^>]*id="siteLanguage"[^>]*>[\s\S]*?)(<option value=")(fr|en|es)(">)/g,(m)=>m); // runtime also selects the current language.
  html=html.replace(/(<select[^>]*id="siteLanguage"[^>]*>[\s\S]*?<\/select>)/,m=>m.replace('<option value="'+lang+'">','<option value="'+lang+'" selected>'));
  return html;
 }

@@ -19,6 +19,13 @@ export const summaries = {
 '/degaulle/':['Étude du rôle de Charles de Gaulle dans les dernières années de la période coloniale.','A study of Charles de Gaulle’s role in the final years of the colonial period.','Estudio del papel de Charles de Gaulle en los últimos años del período colonial.']
 };
 export const labels = {
+'وجهات البوابة':['Explorer Bawaba','Explore Bawaba','Explorar Bawaba'],
+'الأبحاث التاريخية':['Dossiers historiques','Historical research','Investigaciones históricas'],
+'تصفّح الملفات حسب الحقبة والموضوع':['Parcourir par époque et par sujet','Browse by period and topic','Explorar por época y tema'],
+'البحث في المراجع':['Rechercher des sources','Find sources','Buscar fuentes'],
+'كتب ومخطوطات ووثائق بصيغة PDF':['Livres, manuscrits et documents PDF','Books, manuscripts and PDF documents','Libros, manuscritos y documentos PDF'],
+'كتب تاريخية وبحوث مصوّرة':['Livres d’histoire et études illustrées','History books and illustrated studies','Libros de historia y estudios ilustrados'],
+'تشغيل العرض التلقائي':['Lancer le défilement automatique','Start autoplay','Iniciar reproducción automática'],
 'مقالات رأي':['Tribunes','Opinion','Opinión'],
 'فتح القائمة':['Ouvrir le menu','Open menu','Abrir menú'],
 'التنقل الرئيسي':['Navigation principale','Main navigation','Navegación principal'],

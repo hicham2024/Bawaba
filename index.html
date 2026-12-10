@@ -15,6 +15,7 @@
   <meta property="og:url" content="https://bawaba.eu/">
   <meta property="og:image" content="https://bawaba.eu/morocco-iberian-diplomacy/images/morocco-iberian-diplomacy-hero.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/assets/logo-bawaba.png">
   <link rel="canonical" href="https://bawaba.eu/">
   <link rel="alternate" hreflang="ar" href="https://bawaba.eu/?lang=ar">
   <link rel="alternate" hreflang="fr" href="https://bawaba.eu/?lang=fr">
@@ -128,11 +129,18 @@ body{background:var(--paper)}
   .editorial{padding-bottom:8px}
   .latest{display:block;margin-inline:14px}
 }
+
+    /* Bilingual brand identity; keep navigation compact on narrow screens. */
+    .topbar .brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
+    .brand-logo{display:block;width:68px;height:68px;object-fit:contain;flex:none}
+    .brand-title{font-size:.85rem;white-space:normal;max-width:145px;line-height:1.55}
+    @media(max-width:1100px){.brand-title{display:none}}
+    @media(max-width:760px){.topbar .topbar-inner{min-height:78px;gap:10px}.brand-logo{width:60px;height:60px}.topbar .nav{inset:100% 0 auto}}
 </style>
 </head>
 <body>
   <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
-  <header class="topbar"><div class="container topbar-inner"><a class="brand" href="/">بوابة البحوث التاريخية</a><button class="mobile-menu" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="فتح القائمة">القائمة</button><nav class="nav" id="mainNav" aria-label="التنقل الرئيسي"><a href="/opinions/">مقالات رأي</a><a href="/about/">عن البوابة</a><a href="https://historybooks.netlify.app/" target="_blank" rel="noopener">محرك البحث عن المراجع بصيغة pdf</a><a href="/livres.html?lang=ar">متجر البوابة</a><a href="/contact.html">اتصل بنا</a><button class="support-link" type="button" data-open-support>دعم البوابة</button></nav><div class="nav-tools"><select class="language" id="siteLanguage" aria-label="لغة واجهة البوابة" title="لغة واجهة البوابة — قد تبقى بعض المقالات بالعربية"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select></div></div></header>
+  <header class="topbar"><div class="container topbar-inner"><a class="brand" href="/" aria-label="Bawaba — بوابة البحوث التاريخية"><img class="brand-logo" src="/assets/logo-bawaba.png" alt="Bawaba — بوابة" width="1254" height="1254"><span class="brand-title">بوابة البحوث التاريخية</span></a><button class="mobile-menu" id="menuButton" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="فتح القائمة">القائمة</button><nav class="nav" id="mainNav" aria-label="التنقل الرئيسي"><a href="/opinions/">مقالات رأي</a><a href="/about/">عن البوابة</a><a href="https://historybooks.netlify.app/" target="_blank" rel="noopener">محرك البحث عن المراجع بصيغة pdf</a><a href="/livres.html?lang=ar">متجر البوابة</a><a href="/contact.html">اتصل بنا</a><button class="support-link" type="button" data-open-support>دعم البوابة</button></nav><div class="nav-tools"><select class="language" id="siteLanguage" aria-label="لغة واجهة البوابة" title="لغة واجهة البوابة — قد تبقى بعض المقالات بالعربية"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select></div></div></header>
 
   <!-- BAWABA V2 HERO: preserves existing navigation, catalogue and commerce -->
   <section class="bawaba-v2-hero" aria-labelledby="bawabaV2Title">

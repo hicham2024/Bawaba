@@ -11,6 +11,6 @@ const legacy={
     };
 const urls=["/maghreb-political-titles.html","/reponse-pirates-histoire-identite/","/ceuta-melilla/efforts-marocains.html","/algerie-ottomane/","/mourabitoun/","/morocco-iberian-diplomacy/","/treaties/","/lalamaghnia/","/touat/","/cadderdz/","/anp-armee-francaise/","/algerie-coloniale/","/guerredesables/","/ifni-sahara/","/degaulle/"];
 export const titles=Object.fromEntries(Object.entries(legacy).map(([lang,values])=>[lang,Object.fromEntries(urls.map((url,i)=>[url,values[i]]))]));
-Object.assign(titles.fr,{'/unesco-rayonnement-maroc/':'Des Saadiens aux Alaouites : le rayonnement du Maroc en Afrique selon l’UNESCO','/zellige-marocain/':'Zellige marocain : preuves historiques et techniques, critères de l’UNESCO'});
-Object.assign(titles.en,{'/unesco-rayonnement-maroc/':'From the Saadians to the Alaouites: Morocco’s influence in Africa according to UNESCO','/zellige-marocain/':'Moroccan zellige: historical and technical evidence and UNESCO criteria'});
-Object.assign(titles.es,{'/unesco-rayonnement-maroc/':'De los saadíes a los alauíes: la influencia de Marruecos en África según la UNESCO','/zellige-marocain/':'Zellige marroquí: pruebas históricas y técnicas y criterios de la UNESCO'});
+Object.assign(titles.fr,{'/unesco-rayonnement-maroc/':'Des Saadiens aux Alaouites : le rayonnement du Maroc en Afrique selon l’UNESCO','/zellige-marocain/':'Zellige marocain : preuves historiques et techniques'});
+Object.assign(titles.en,{'/unesco-rayonnement-maroc/':'From the Saadians to the Alaouites: Morocco’s influence in Africa according to UNESCO','/zellige-marocain/':'Moroccan zellige: historical and technical evidence'});
+Object.assign(titles.es,{'/unesco-rayonnement-maroc/':'De los saadíes a los alauíes: la influencia de Marruecos en África según la UNESCO','/zellige-marocain/':'Zellige marroquí: pruebas históricas y técnicas'});

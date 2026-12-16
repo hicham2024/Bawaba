@@ -83,3 +83,21 @@ export const labels = {
 'رسم تاريخي لداي الجزائر':['Portrait historique du dey d’Alger','Historical portrait of the dey of Algiers','Retrato histórico del dey de Argel'],
 'مسجد جينغربر التاريخي في تمبكتو':['Mosquée historique Djingareyber à Tombouctou','Historic Djingareyber Mosque in Timbuktu','Mezquita histórica Djingareyber en Tombuctú']
 };
+
+Object.assign(summaries, {
+  "/expansion-marocaine-sources-algeriennes/": [
+    "Les témoignages d’Al-Djilali, Al-Mili et Saadallah sur les campagnes de Volubilis, Fès et Marrakech vers le Maghreb central.",
+    "Accounts by Al-Djilali, Al-Mili and Saadallah of campaigns from Volubilis, Fez and Marrakesh towards the Central Maghreb.",
+    "Testimonios de Al-Djilali, Al-Mili y Saadallah sobre las campañas desde Volubilis, Fez y Marrakech hacia el Magreb central."
+  ],
+  "/origines-sijilmassa-zirides-hammadides/": [
+    "Étude des territoires sanhajiens, de la forteresse de Menad et des travaux d’Idris et Lazarev.",
+    "A study of Sanhaja territories, Menad’s fortress and the research of Idris and Lazarev.",
+    "Estudio de los territorios sanhayíes, la fortaleza de Menad y los trabajos de Idris y Lazarev."
+  ],
+  "/campagnes-maroc-maghreb-central/": [
+    "Huit siècles de campagnes et d’expansion politique à partir des sources historiques.",
+    "Eight centuries of campaigns and political expansion in historical sources.",
+    "Ocho siglos de campañas y expansión política según las fuentes históricas."
+  ]
+});

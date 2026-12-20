@@ -101,3 +101,5 @@ Object.assign(summaries, {
     "Ocho siglos de campañas y expansión política según las fuentes históricas."
   ]
 });
+
+Object.assign(summaries, {"/awraba-origines/":["Étude des racines anciennes des Awraba, de leurs territoires autour de Tanger, du Rif, de Fès, de Volubilis et de Taza, et de leur rôle dans la fondation de l’État idrisside.","A study of the ancient roots of the Awraba, their territories around Tangier, the Rif, Fez, Volubilis and Taza, and their role in founding the Idrisid state.","Estudio de las raíces antiguas de los Awraba, sus territorios en Tánger, el Rif, Fez, Volubilis y Taza y su papel en la fundación del Estado idrisí."]});

@@ -19,3 +19,7 @@ Object.assign(titles.es,{'/unesco-rayonnement-maroc/':'De los saadíes a los ala
 Object.assign(titles.fr, {"/expansion-marocaine-sources-algeriennes/":"L’expansion du Maroc vers l’est : témoignages historiques algériens","/origines-sijilmassa-zirides-hammadides/":"Les origines sijilmassiennes des Zirides et des Hammadides","/campagnes-maroc-maghreb-central/":"Qui a conquis qui ? Les conquêtes des dynasties marocaines dans le Maghreb central"});
 Object.assign(titles.en, {"/expansion-marocaine-sources-algeriennes/":"Morocco’s eastward expansion: Algerian historical accounts","/origines-sijilmassa-zirides-hammadides/":"The Sijilmasa origins of the Zirids and Hammadids","/campagnes-maroc-maghreb-central/":"Who conquered whom? Moroccan dynasties’ conquests in the Central Maghreb"});
 Object.assign(titles.es, {"/expansion-marocaine-sources-algeriennes/":"La expansión de Marruecos hacia el este: testimonios históricos argelinos","/origines-sijilmassa-zirides-hammadides/":"Los orígenes sijilmasíes de los ziríes y hamadíes","/campagnes-maroc-maghreb-central/":"¿Quién conquistó a quién? Las conquistas de las dinastías marroquíes en el Magreb central"});
+
+Object.assign(titles.fr, {"/awraba-origines/":"La tribu Awraba entre la Maurétanie Tingitane et le Maghreb al-Aqsa"});
+Object.assign(titles.en, {"/awraba-origines/":"The Awraba tribe between Mauretania Tingitana and the Maghreb al-Aqsa"});
+Object.assign(titles.es, {"/awraba-origines/":"La tribu Awraba entre la Mauritania Tingitana y el Magreb al-Aqsa"});

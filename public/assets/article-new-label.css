@@ -1,0 +1,16 @@
+.article-new-label {
+  display:inline-block;
+  vertical-align:middle;
+  margin-inline-start:.55em;
+  padding:.18em .65em;
+  border-radius:999px;
+  background:#a2212b;
+  color:#fff;
+  font-family:inherit;
+  font-size:.72rem;
+  font-weight:800;
+  line-height:1.55;
+  white-space:nowrap;
+  text-decoration:none;
+}
+.feature-copy .article-new-label { outline:1px solid #ffc8c8; }

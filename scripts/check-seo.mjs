@@ -77,7 +77,8 @@ const groups=[
  {ar:'/',fr:'/fr/',en:'/en/',es:'/es/'},
  {ar:'/zellige-marocain/',fr:'/zellige-marocain/fr/',en:'/zellige-marocain/en/',es:'/zellige-marocain/es/'},
  {ar:'/ceuta-melilla/',fr:'/ceuta-melilla/fr/',en:'/ceuta-melilla/en/',es:'/ceuta-melilla/es/'},
- {ar:'/unesco-rayonnement-maroc/',fr:'/unesco-rayonnement-maroc/fr/'}
+ {ar:'/unesco-rayonnement-maroc/',fr:'/unesco-rayonnement-maroc/fr/'},
+  {ar:'/maroc-protecteur-al-andalus/',fr:'/maroc-protecteur-al-andalus/fr/',en:'/maroc-protecteur-al-andalus/en/',es:'/maroc-protecteur-al-andalus/es/'}
 ];
 for(const group of groups){
  for(const [lang,p] of Object.entries(group)){

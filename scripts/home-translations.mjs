@@ -24,6 +24,6 @@ Object.assign(titles.fr, {"/awraba-origines/":"La tribu Awraba entre la Mauréta
 Object.assign(titles.en, {"/awraba-origines/":"The Awraba tribe between Mauretania Tingitana and the Maghreb al-Aqsa"});
 Object.assign(titles.es, {"/awraba-origines/":"La tribu Awraba entre la Mauritania Tingitana y el Magreb al-Aqsa"});
 
-Object.assign(titles.fr, {"/maroc-protecteur-al-andalus/":"Le Maroc, protecteur d’Al-Andalus"});
-Object.assign(titles.en, {"/maroc-protecteur-al-andalus/":"Morocco, protector of Al-Andalus"});
-Object.assign(titles.es, {"/maroc-protecteur-al-andalus/":"Marruecos, protector de Al-Ándalus"});
+Object.assign(titles.fr, {"/maroc-protecteur-al-andalus/":"Le Maroc, protecteur d’Al-Andalus et au service de sa civilisation islamique"});
+Object.assign(titles.en, {"/maroc-protecteur-al-andalus/":"Morocco, protector of Al-Andalus and contributor to its Islamic civilization"});
+Object.assign(titles.es, {"/maroc-protecteur-al-andalus/":"Marruecos, protector de Al-Ándalus y promotor de su civilización islámica"});

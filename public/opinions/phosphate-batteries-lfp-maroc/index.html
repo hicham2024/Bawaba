@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من صخر الفوسفاط إلى خلية بطارية LFP | المغرب</title>
+<meta name="description" content="شرح بصري مبسّط لدور الفوسفاط في بطاريات LFP، مع أرقام مشروع غوشن في القنيطرة ومصادرها.">
+<style>
+:root{color-scheme:light;--bg:#f4f3ec;--paper:#fffdf7;--ink:#172d26;--muted:#465952;--green:#14382e;--mint:#dceee0;--gold:#ffda8b;--sand:#f5e8ce;--line:#d5ded3;--accent:#205847;--radius:1.35rem}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.82 "Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+a{color:#145944;text-underline-offset:.2em}a:focus-visible{outline:3px solid #c27824;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.39}bdi{white-space:nowrap}svg{display:block;max-width:100%}.wrap{width:min(100% - 2rem,71rem);margin-inline:auto}
+.hero{background:#102e26;color:white;overflow:hidden}.hero .wrap{padding-block:3.3rem;display:grid;grid-template-columns:1.53fr 1fr;gap:2.6rem;align-items:center}
+.kicker,.tag{font-weight:750;font-size:.81rem;letter-spacing:.01em}.kicker{color:#bfe1c8;display:block;margin-bottom:.6rem}.hero h1{font-size:clamp(2rem,5vw,4.2rem);line-height:1.17;max-width:16ch}.hero h1 span{color:var(--gold)}.lead{margin-top:1.2rem;color:#e0eee6;font-size:clamp(1rem,2vw,1.18rem);max-width:37rem}
+.hero-fig{min-width:0;margin:0;color:#e0eee6}.hero-fig figcaption{text-align:center;font-size:.85rem;margin-top:.35rem;color:#c0d8c8}.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.35rem}.jump a{background:#f9dd9e;color:#25382b;padding:.38rem .75rem;border-radius:.65rem;text-decoration:none;font-size:.9rem;font-weight:700}.jump a+ a{background:transparent;color:#f8fbf8;border:1px solid #749084}
+main{padding-block:2.45rem 3rem}section+section{margin-top:2.55rem}section{scroll-margin:1rem}.eyebrow{display:block;color:#366453;font-weight:750;margin-bottom:.3rem;font-size:.83rem}h2{font-size:clamp(1.48rem,3.8vw,2.25rem);margin-bottom:.55rem}.sub{color:var(--muted);max-width:61rem}
+.formula{padding:.95rem 1.15rem;border:1px solid #d5e0d4;background:#e6f0e2;border-radius:var(--radius);margin-block:1.2rem;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem}.formula strong{font-size:1.08rem}.formula p{color:#335647}
+.steps{padding:0;margin:1.05rem 0 0;list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.9rem;counter-reset:stage}
+.steps li{position:relative;min-width:0;display:flex;flex-direction:column;gap:.45rem;background:var(--paper);border:1px solid var(--line);border-block-start:5px solid #9a6f41;border-radius:1rem;padding:.85rem;counter-increment:stage}.steps li:nth-child(n+3){border-block-start-color:#498164}.steps li:nth-child(n+6){border-block-start-color:#2d6875}.steps h3{font-size:.98rem}.steps p{color:var(--muted);font-size:.86rem;line-height:1.62}.steps .small{font-size:.85rem;color:#325247;font-weight:750}
+.steps li:not(:last-child)::after{content:"←";position:absolute;inset-inline-end:-1rem;inset-block-start:1.02rem;z-index:1;background:var(--bg);border:1px solid var(--line);border-radius:50%;width:1.13rem;height:1.13rem;display:grid;place-items:center;line-height:1;color:#294a3d;font:700 .88rem/1 Arial}
+.stephead{display:flex;align-items:center;justify-content:space-between;gap:.25rem;color:#24534a}.stephead::before{content:counter(stage, arabic-indic);width:1.55rem;height:1.55rem;display:grid;place-items:center;border-radius:50%;background:#edf1e8;font-weight:750;font-size:.85rem}
+.stephead svg{width:2.05rem;height:2.05rem;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}.legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.8rem;color:var(--muted);font-size:.84rem}.legend span::before{content:"";display:inline-block;width:.62rem;height:.62rem;border-radius:100%;margin-inline-end:.28rem;background:var(--swatch)}
+.callout{margin-top:1.05rem;border-radius:.8rem;border-inline-start:4px solid #ae6c32;background:#f9efdc;padding:.65rem 1rem;color:#473d26}.callout a{color:#4d572e}
+.status{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1rem,3vw,1.65rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.1rem}.status h3{font-size:1.04rem;margin-bottom:.3rem}.tag{display:inline-block;padding:.1rem .5rem;border-radius:.45rem;background:#dfeee1;color:#20523f;margin-bottom:.32rem}.tag.wait{background:#f7e9ca;color:#69491d}.status p,.metric p,.projects p{color:var(--muted)}
+.metrics,.projects{display:grid;gap:.85rem;margin-top:.9rem}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric,.projects article{border-radius:var(--radius);padding:1rem 1.1rem;background:var(--paper);border:1px solid var(--line);min-width:0}.metric strong{display:block;font:800 clamp(1.6rem,4vw,2.45rem)/1.2 system-ui,sans-serif;color:#205847;margin-bottom:.35rem}.metric h3,.projects h3{font-size:1.02rem;margin-bottom:.35rem}.metric p,.projects p{font-size:.95rem}.metric .unit{font-size:.52em;font-weight:700}
+.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.projects .tag{background:#e8eee6}.conclusion{margin-top:1.05rem;border-radius:var(--radius);background:var(--green);color:#fff;padding:1.15rem 1.3rem}.conclusion h3{color:var(--gold);font-size:1.14rem;margin-bottom:.35rem}.conclusion p{color:#e2eee7}
+.refs{display:flex;flex-wrap:wrap;gap:.55rem;padding:0;list-style:none;margin:1rem 0}.refs a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:.7rem;padding:.32rem .62rem;font-size:.88rem}.note{font-size:.86rem;color:var(--muted)}footer{border-block-start:1px solid var(--line);color:var(--muted);font-size:.82rem;padding-block:1.1rem}.skip{position:absolute;transform:translateY(-200%);background:#fff;padding:.4rem;z-index:3}.skip:focus{transform:translateY(0)} 
+@media(max-width:70rem){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.steps li:nth-child(4)::after{display:none}}
+@media(max-width:50rem){.hero .wrap{grid-template-columns:1fr;gap:1.4rem;padding-block:2.05rem}.hero h1{max-width:20ch}.hero-fig{max-width:26rem;margin-inline:auto}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(even)::after{display:none}}
+@media(max-width:34rem){.wrap{width:calc(100% - 1.7rem)}main{padding-block:1.65rem}.steps,.metrics,.projects,.status{grid-template-columns:1fr}.steps{gap:.95rem}.steps li{display:grid;grid-template-columns:3.45rem minmax(0,1fr);grid-template-areas:"badge name" "badge desc" "badge label";align-items:center;column-gap:.7rem}.stephead{grid-area:badge;align-self:start;flex-wrap:wrap;gap:.32rem;justify-content:center}.steps h3{grid-area:name}.steps p{grid-area:desc}.steps .small{grid-area:label}.steps li:not(:last-child)::after,.steps li:nth-child(even):not(:last-child)::after{content:"↓";display:grid;inset-inline-end:auto;inset-inline-start:1.94rem;inset-block-start:auto;inset-block-end:-1.07rem}.status{gap:.65rem}.status div+div{border-block-start:1px solid var(--line);padding-block-start:.65rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{body{background:white;color:black}.wrap{width:100%}.hero .wrap{padding-block:.65rem;display:block}.hero{background:white}.hero h1,.hero h1 span,.hero .lead,.kicker{color:#172d26}.hero-fig,.jump,.skip{display:none}main{padding-block:1rem}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps li::after{display:none!important}.status,.metric,.projects article,.steps li{break-inside:avoid}.conclusion{background:#e5eee7;color:#172d26}.conclusion p,.conclusion h3{color:#172d26}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hero">
+<div class="wrap">
+<div><span class="kicker">المغرب · الصناعة والطاقة</span>
+<h1>من صخر الفوسفاط إلى <span>خلية بطارية <bdi dir="ltr">LFP</bdi></span></h1>
+<p class="lead">الفوسفاط لا يتحوّل إلى ليثيوم، ولا يصنع البطارية وحده. دوره هو توفير الفوسفات الذي يدخل في تركيب مادة القطب الموجب.</p>
+<nav class="jump" aria-label="أقسام الصفحة"><a href="/opinions/">مقالات رأي</a><a href="#route">شاهد المراحل السبع</a><a href="#morocco">ماذا يحدث في المغرب؟</a></nav>
+</div>
+<figure class="hero-fig">
+<svg viewBox="0 0 460 180" role="img" aria-labelledby="visual-title"><title id="visual-title">رسم توضيحي: صخر خام، مادة مصنّعة، ثم خلية بطارية</title>
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#abc7b1" opacity=".23"/></pattern></defs>
+<rect x="1" y="1" width="458" height="178" rx="24" fill="#183d32" stroke="#709283"/><rect x="5" y="5" width="450" height="170" rx="22" fill="url(#dots)"/>
+<g fill="none" stroke="#bce0c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M296 88h-31m6-6-6 6 6 6M189 88h-31m6-6-6 6 6 6"/></g>
+<g stroke="#ffdb8d" stroke-width="3" stroke-linejoin="round"><path d="M327 113l10-53 34-12 30 25 6 40-35 19Z" fill="#5b5231"/><path d="M337 60l35 21 29-8m-29 8v51m-45-19 45-32 35 32" fill="none" opacity=".65"/></g>
+<g stroke="#a9dbc1" stroke-width="3" fill="#244d42"><path d="M223 52l28 16v34l-28 16-28-16V68Z"/><circle cx="223" cy="86" r="10"/><path d="M223 76V53m0 43v22m-10-32h-18m38 0h18" fill="none"/></g>
+<g stroke="#c6efcb" stroke-width="3" stroke-linejoin="round"><rect x="53" y="62" width="78" height="52" rx="9" fill="#274f40"/><path d="M131 77h8v22h-8" fill="none"/><path d="m93 72-15 18h14l-2 14 16-19H92Z" fill="#ffdb8d" stroke="none"/></g>
+</svg><figcaption>من المادة الخام إلى المكوّن الصناعي ثم الخلية.</figcaption>
+</figure>
+</div></header>
+<main id="main" class="wrap">
+<section id="route" aria-labelledby="route-title">
+<span class="eyebrow">01 · المخطط البصري</span>
+<h2 id="route-title">كيف يدخل الفوسفاط في البطارية؟</h2>
+<p class="sub">اتبع الأرقام من اليمين إلى اليسار على الشاشة الكبيرة، ومن أعلى إلى أسفل على الهاتف. هذا مسار صناعي شائع ومبسّط، وليس وصفًا لخط إنتاج مصنع بعينه.</p>
+<div class="formula"><strong><bdi dir="ltr">LFP = LiFePO<sub>4</sub></bdi></strong><p>أي فوسفات الحديد والليثيوم: الفوسفات يأتي من سلسلة الفوسفاط، بينما يُضاف الحديد والليثيوم من مصادر منفصلة.</p></div>
+<ol class="steps" aria-label="سبع مراحل من صخر الفوسفاط إلى الخلية">
+<li><div class="stephead"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m5 22 3-13 9-5 10 7 1 11-11 5ZM8 9l9 6 10-4m-10 4v12M5 22l12-7 11 7"/></svg></div><h3>صخر الفوسفاط</h3><p>المادة الخام التي تحتوي على الفوسفات.</p></li>
+<li><div class="stephead"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5h8m-7 0v9L6 25c-1 2 0 3 2 3h16c2 0 3-1 2-3l-7-11V5M10 21h12m-7 3h.1m3-5h.1"/></svg></div><h3>حمض الفوسفوريك</h3><p>تُعالَج الصخور لاستخراج الفوسفات في صورة حمض.</p><span class="small"><bdi dir="ltr">H<sub>3</sub>PO<sub>4</sub></bdi></span></li>
+<li><div class="stephead"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22l-8 9v8l-6 4V15ZM10 10h12m-9 4h6"/></svg></div><h3>حمض مُنقّى بدرجة البطاريات</h3><p>تُخفَّض الشوائب للوصول إلى النقاوة المطلوبة.</p></li>
+<li><div class="stephead"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 4 11 6v12l-11 6-11-6V10Zm0 0v12m11-6-11 6M5 10l11 6v12"/></svg></div><h3>فوسفات الحديد</h3><p>يُجمع الفوسفات مع مصدر للحديد لإنتاج مادة وسيطة.</p><span class="small"><bdi dir="ltr">FePO<sub>4</sub></bdi></span></li>
+<li><div class="stephead"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5"/><path d="M2 16h9m10 0h9M16 2v9m0 10v9M5 5l7 7m8 8 7 7m0-22-7 7m-8 8-7 7"/></svg></div><h3>فوسفات الحديد والليثيوم</h3><p>تُضاف مادة تحتوي على الليثيوم لتكوين مسحوق <bdi dir="ltr">LFP</bdi>.</p><span class="small"><bdi dir="ltr">LiFePO<sub>4</sub></bdi></span></li>
+<li><div class="stephead"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m4 10 12-6 12 6-12 6Zm0 6 12 6 12-6M4 22l12 6 12-6"/></svg></div><h3>القطب الموجب</h3><p>يُثبَّت مسحوق <bdi dir="ltr">LFP</bdi> على رقاقة لتشكيل القطب الموجب.</p></li>
+<li><div class="stephead"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="24" height="16" rx="3"/><path d="M27 13h3v6h-3M15 11l-5 6h5l-1 4 6-7h-5Z"/></svg></div><h3>خلية بطارية <bdi dir="ltr">LFP</bdi></h3><p>يُجمع القطب الموجب مع القطب السالب والفاصل والإلكتروليت داخل الخلية.</p></li>
+</ol>
+<div class="legend" aria-label="مفتاح الألوان"><span style="--swatch:#9a6f41">المادة الخام والاستخراج</span><span style="--swatch:#498164">التنقية وتصنيع المادة النشطة</span><span style="--swatch:#2d6875">تصنيع القطب والخلية</span></div>
+<p class="callout"><strong>الخلية ليست حزمة البطارية.</strong> تُجمع عدة خلايا مع أنظمة مراقبة وحماية لتكوين حزمة قابلة للاستخدام في السيارة.</p>
+</section>
+<section id="morocco" aria-labelledby="morocco-title">
+<span class="eyebrow">02 · المشروع المغربي · تحديث 21 ديسمبر 2026</span>
+<h2 id="morocco-title">أين وصل مصنع القنيطرة؟</h2>
+<p class="sub"><bdi dir="ltr">Gotion Power Morocco</bdi> تطوّر مصنعًا للخلايا في المنطقة الحرة الأطلسية بالقنيطرة.</p>
+<div class="status">
+<div><span class="tag">ما أعلنته الشركة</span><h3>اكتمال المباني وبرمجة تشغيل المعدات</h3><p>قالت الشركة إن مباني مصنع الخلايا وبنيته التحتية اكتملت، وأعلنت بدء تشغيل المعدات خلال أسبوع <strong>20 أكتوبر 2026</strong>. <a href="https://medias24.com/2026/10/12/batteries-gotion-mettra-en-service-les-equipements-de-sa-gigafactory-de-kenitra-la-semaine-du-20-octobre-1777351/?utm_source=chatgpt.com">تصريح رئيس الشركة</a>.</p></div>
+<div><span class="tag wait">ما لم يتأكد بعد</span><h3>الإنتاج التجاري والتسليم</h3><p>حتى 21 ديسمبر، لم أجد إعلانًا يؤكد حجم الإنتاج التجاري أو تسليم أول دفعة للعملاء. تشغيل المعدات لا يعني بلوغ الطاقة المعلنة.</p></div>
+</div>
+<div class="metrics" aria-label="ماذا تعني أرقام القدرة الإنتاجية؟">
+<article class="metric"><strong><bdi dir="ltr">10 <span class="unit">GWh</span></bdi></strong><h3>القدرة المذكورة في التمويل</h3><p>الرقم الذي يورده البنك الإفريقي للتنمية للمشروع الذي وافق على تمويله بقرض <strong style="display:inline;font:inherit;font-weight:bold">100 مليون يورو</strong>.</p></article>
+<article class="metric"><strong><bdi dir="ltr">20 <span class="unit">GWh</span></bdi></strong><h3>القدرة المستهدفة في الاتفاقية</h3><p>سنويًا، بحسب اتفاقية الاستثمار الموقّعة في 2024 بقيمة <strong style="display:inline;font:inherit;font-weight:bold">12.8 مليار درهم</strong>.</p></article>
+<article class="metric"><strong><bdi dir="ltr">100 <span class="unit">GWh</span></bdi></strong><h3>هدف التوسّع على المدى البعيد</h3><p>ليس إنتاجًا قائمًا، ولا رقمًا يُضاف إلى الرقمين الآخرين.</p></article>
+</div>
+<p class="note" style="margin-top:.6rem">الغيغاواط ساعة وحدة لقياس الطاقة؛ وهنا تُستخدم لقياس السعة الإجمالية للخلايا التي يستطيع المصنع إنتاجها سنويًا عند بلوغ القدرة المستهدفة.</p>
+<div class="projects">
+<article><span class="tag">القنيطرة</span><h3>مشروع منفصل لمواد القطب الموجب</h3><p>مشروع بين <bdi dir="ltr">Gotion</bdi> و<bdi dir="ltr">PowerCo</bdi> التابعة لفولكسفاغن، يهدف إلى توريد جزء من المواد المصنّعة في المغرب إلى مصنعي خلايا في إسبانيا وسلوفاكيا. <a href="https://conseil-concurrence.ma/wp-content/uploads/2026/11/3-CP-Arb-POCe-VW-Gotion.pdf?utm_source=chatgpt.com#page=3">مجلس المنافسة</a>.</p></article>
+<article><span class="tag">الجرف الأصفر</span><h3>خطوط <bdi dir="ltr">COBCO</bdi> للمواد الأولية</h3><p>بدأت الشركة تشغيل خطوط لإنتاج مواد وسيطة للقطب الموجب من نوع <bdi dir="ltr">NMC</bdi> (نيكل ومنغنيز وكوبالت)، لا لإنتاج خلايا <bdi dir="ltr">LFP</bdi>. <a href="https://www.mcinet.gov.ma/fr/actualites/lunite-industrielle-de-production-de-materiaux-pour-batteries-electriques-de-cobco-une?utm_source=chatgpt.com">وزارة الصناعة</a>.</p></article>
+</div>
+<div class="conclusion"><h3>لماذا يهمّ المغرب؟</h3><p>الأهم ليس رقم 100 غيغاواط ساعة، بل انتقال المغرب من تجميع السيارات إلى تصنيع أحد أغلى مكوّناتها. والاختبار الحقيقي هو إعلان أول تسليم تجاري، ثم معرفة كم من المواد والمكوّنات سيُصنّع محليًا. هذا المخطط لا يعني أن كل مرحلة أو كل مادة خام مصدرها المغرب.</p></div>
+</section>
+<section id="sources" aria-labelledby="sources-title">
+<span class="eyebrow">03 · لمن يريد التوسّع</span><h2 id="sources-title">المخطط والمصادر</h2>
+<ul class="refs">
+<li><a href="https://chatgpt.com/s/t_6b2955ad0f208191af0a1a04d1727998">فتح المخطط البصري المشترك</a></li>
+<li><a href="https://www.iea.org/reports/global-critical-minerals-outlook-2025/beyond-nmc-batteries-supply-chain-issues-for-emerging-battery-technologies">وكالة الطاقة الدولية: الفوسفاط في سلسلة بطاريات LFP</a></li>
+<li><a href="https://pubs.acs.org/doi/full/10.1021/acs.chemrev.4c00980">المسار الكيميائي: من التعدين إلى تصنيع البطاريات</a></li>
+<li><a href="https://www.cg.gov.ma/ar/node/11666?utm_source=chatgpt.com">اتفاقية الاستثمار المغربية، يونيو 2024</a></li>
+<li><a href="https://www.afdb.org/fr/news-and-events/pres-dun-milliard-deuros-financements-2026-99476?utm_source=chatgpt.com">البنك الإفريقي للتنمية، تحديث ديسمبر 2026</a></li>
+</ul>
+</section>
+</main>
+<footer><div class="wrap">شرح مبسّط · ديسمبر 2026</div></footer>
+</body>
+</html>

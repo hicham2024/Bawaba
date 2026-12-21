@@ -23,3 +23,7 @@ Object.assign(titles.es, {"/expansion-marocaine-sources-algeriennes/":"La expans
 Object.assign(titles.fr, {"/awraba-origines/":"La tribu Awraba entre la Maurétanie Tingitane et le Maghreb al-Aqsa"});
 Object.assign(titles.en, {"/awraba-origines/":"The Awraba tribe between Mauretania Tingitana and the Maghreb al-Aqsa"});
 Object.assign(titles.es, {"/awraba-origines/":"La tribu Awraba entre la Mauritania Tingitana y el Magreb al-Aqsa"});
+
+Object.assign(titles.fr, {"/maroc-protecteur-al-andalus/":"Le Maroc, protecteur d’Al-Andalus"});
+Object.assign(titles.en, {"/maroc-protecteur-al-andalus/":"Morocco, protector of Al-Andalus"});
+Object.assign(titles.es, {"/maroc-protecteur-al-andalus/":"Marruecos, protector de Al-Ándalus"});

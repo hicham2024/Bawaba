@@ -10,6 +10,9 @@ const h=createHandler({env,clock:()=>time,store:async()=>({get:async()=>{reads++
 const req=(url,options={})=>new Request(url,options);
 const post=(url,body,extra={})=>req(url,{method:"POST",body,headers:{origin,...extra}});
 let r=await h(req(root));assert.equal(r.status,200);assert(!((await r.text()).includes("PRIVATE TEST LESSON")));assert.equal(reads,0);
+r=await h(req(ad));assert.equal(r.status,200);assert.equal(r.headers.get("referrer-policy"),"same-origin");
+r=await h(req(root));assert.equal(r.headers.get("referrer-policy"),"same-origin");
+r=await h(post(root,new URLSearchParams({password:pass}),{origin:"null"}));assert.equal(r.status,403);
 r=await h(post(root,new URLSearchParams({password:"incorrect"})));assert.equal(r.status,401);
 r=await h(post(root,new URLSearchParams({password:pass}),{origin:"https://other.invalid"}));assert.equal(r.status,403);
 r=await h(post(root,new URLSearchParams({password:pass})));assert.equal(r.status,303); const cookie=r.headers.get("set-cookie").split(";")[0];assert(r.headers.get("set-cookie").includes("HttpOnly"));

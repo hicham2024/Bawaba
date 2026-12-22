@@ -27,3 +27,7 @@ Object.assign(titles.es, {"/awraba-origines/":"La tribu Awraba entre la Mauritan
 Object.assign(titles.fr, {"/maroc-protecteur-al-andalus/":"Le Maroc, protecteur d’Al-Andalus et rempart de la civilisation islamique à travers les siècles"});
 Object.assign(titles.en, {"/maroc-protecteur-al-andalus/":"Morocco, protector of Al-Andalus and shield of Islamic civilization across the centuries"});
 Object.assign(titles.es, {"/maroc-protecteur-al-andalus/":"Marruecos, protector de Al-Ándalus y escudo de la civilización islámica a través de los siglos"});
+
+Object.assign(titles.fr, {"/sahara-negociations-secretes/":"Le Sahara dans les coulisses des négociations maroco-algériennes : de l’indépendance à la discussion de la souveraineté marocaine"});
+Object.assign(titles.en, {"/sahara-negociations-secretes/":"The Sahara behind the scenes of Moroccan–Algerian negotiations: from independence to discussion of Moroccan sovereignty"});
+Object.assign(titles.es, {"/sahara-negociations-secretes/":"El Sáhara entre bastidores de las negociaciones marroquí-argelinas: de la independencia al debate sobre la soberanía marroquí"});

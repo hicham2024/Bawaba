@@ -63,14 +63,25 @@ function sameOrigin(req){
   return req.headers.get("origin")===new URL(req.url).origin;
 }
 function adminForm(message="",status=200){
-  return html(shell("إدارة محتوى التكوين",`<h1>رفع محتوى التكوين</h1>${message?`<p role="status">${esc(message)}</p>`:""}<form action="${ADMIN}" method="post" enctype="multipart/form-data"><label for="token">رمز الإدارة (ليس كلمة مرور المتدربين)</label><input name="token" id="token" type="password" required autocomplete="off" maxlength="256"><label for="file">ملف المنهج HTML</label><input name="file" id="file" type="file" accept=".html,text/html" required><button>حفظ في التخزين الخاص</button></form>`),status);
+  return html(shell("إدارة محتوى التكوين",`<h1>رفع محتوى التكوين</h1>${message?`<p ${status>=400?'class="notice" role="alert"':'role="status" style="color:#0b3b2e;font-weight:bold"' }>${esc(message)}</p>${status===200?`<p><a href="${ROOT}">فتح بوابة المتدربين</a></p>`:""}`:""}<p class="muted">اختر الملف الأصلي Formation-AI-2027-Arabe.html الذي يحتوي على الدروس، وليس صفحة محفوظة من المتصفح.</p><form action="${ADMIN}" method="post" enctype="multipart/form-data"><label for="token">رمز الإدارة (ليس كلمة مرور المتدربين)</label><input name="token" id="token" type="password" required autocomplete="off" maxlength="256"><label for="file">ملف المنهج HTML</label><input name="file" id="file" type="file" accept=".html,text/html" required><button>حفظ في التخزين الخاص</button></form>`),status);
 }
 async function backingStore(){
   const { getStore } = await import("@netlify/blobs");
   return getStore("formation-ai-private",{consistency:"strong"});
 }
+// Content-format check: reject accidentally saved browser pages before replacing the private course.
+// This checks the course document structure, not the trustworthiness of arbitrary HTML.
+function isCourseDocument(course){
+  if(typeof course!=="string" || !/^\s*<!doctype html>/i.test(course) ||
+     !/<body(?:\s[^>]*)?>/i.test(course) ||
+     !/<title>\s*التكوين في الذكاء الاصطناعي\s*—\s*2027\s*<\/title>/u.test(course))return false;
+  const lessons=course.match(/<article\b[^>]*\bclass\s*=\s*["']lesson["'][^>]*>/gi)||[];
+  if(lessons.length<150)return false;
+  return Array.from({length:10},(_,i)=>i+1).every(i=>
+    new RegExp('<section\\b[^>]*\\bid\\s*=\\s*["\']module-'+i+'["\'][^>]*>','i').test(course));
+}
 function renderCourse(course){
-  if(typeof course!=="string"||!/<body(?:\s[^>]*)?>/i.test(course))return null;
+  if(!isCourseDocument(course))return null;
   const toolbar=`<aside dir="rtl" style="padding:10px 20px;background:#0b3b2e;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px"><a style="color:#fff;text-decoration:none" href="/">بوابة — التكوين</a><form method="post" action="${ROOT}" style="margin:0"><input type="hidden" name="logout" value="1"><button type="submit" style="background:#fff;color:#0b3b2e;border:0;border-radius:8px;padding:7px 12px;cursor:pointer">تسجيل الخروج</button></form></aside>`;
   return course.replace(/<body(?:\s[^>]*)?>/i,match=>match+toolbar);
 }
@@ -94,7 +105,7 @@ export function createHandler({env=process.env,clock=()=>Date.now(),store=backin
         if(!file || typeof file.text!=="function" || file.size>MAX_UPLOAD || file.size<100 ||
            !/\.html?$/i.test(file.name||""))return adminForm("يرجى اختيار ملف HTML صالح دون تجاوز 1.5 MB.",400);
         const content=await file.text();
-        if(!/^\s*<!doctype html>/i.test(content)||!/<body(?:\s[^>]*)?>/i.test(content))return adminForm("الملف ليس مستند HTML كاملاً.",400);
+        if(!isCourseDocument(content))return adminForm("الملف المرفوع ليس ملف التكوين الصحيح (150 درساً و10 مراحل). حمّل Formation-AI-2027-Arabe.html الأصلي، ولا تحفظ صفحة ChatGPT.",400);
         const db=await store();
         await db.set("course.html",content);
         return adminForm("تم حفظ محتوى التكوين في التخزين الخاص.",200);

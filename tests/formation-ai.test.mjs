@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash, scryptSync, randomBytes } from "node:crypto";
-import {createHandler} from "../netlify/functions/formation-ai.mjs";
+import {createLegacyHandler as createHandler} from "../netlify/functions/formation-ai.mjs";
 const pass="test-only-credential", admin="test-only-owner";
 const salt=randomBytes(16),hash=scryptSync(pass,salt,32);
 const env={FORMATION_AI_PASSWORD_HASH:salt.toString("hex")+":"+hash.toString("hex"),FORMATION_AI_SESSION_SECRET:randomBytes(32).toString("hex"),FORMATION_AI_ADMIN_HASH:createHash("sha256").update(admin).digest("hex")};
@@ -29,3 +29,4 @@ form=new FormData();form.append("token",admin);form.append("file",new Blob([cour
 r=await h(req(root,{headers:{cookie:newCookie}}));assert.equal(r.status,200);assert((await r.text()).includes("yyyy"));
 r=await createHandler({env:{},store:async()=>{throw Error("must not read")}})(req(root));assert.equal(r.status,503);
 console.log("Passed: no unauthenticated read, invalid password, cross-origin rejection, authenticated read, forged/expired cookie, logout, upload authorization, incorrect document refusal and preservation, invalid stored document blocking, valid course upload, missing config.");
+

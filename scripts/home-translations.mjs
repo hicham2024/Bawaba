@@ -32,6 +32,6 @@ Object.assign(titles.fr, {"/sahara-negociations-secretes/":"Le Sahara dans les c
 Object.assign(titles.en, {"/sahara-negociations-secretes/":"The Sahara behind the scenes of Moroccan–Algerian negotiations: from independence to discussion of Moroccan sovereignty"});
 Object.assign(titles.es, {"/sahara-negociations-secretes/":"El Sáhara entre bastidores de las negociaciones marroquí-argelinas: de la independencia al debate sobre la soberanía marroquí"});
 
-Object.assign(titles.fr, {"/algerie-ojaq/":"L’Algérie sous l’Odjak ottoman (XVIe siècle–1830)"});
-Object.assign(titles.en, {"/algerie-ojaq/":"Algeria under the Ottoman Ojaq (16th century–1830)"});
-Object.assign(titles.es, {"/algerie-ojaq/":"Argelia bajo el Ojaq otomano (siglo XVI–1830)"});
+Object.assign(titles.fr, {"/algerie-ojaq/":"L’Algérie sous l’Odjak ottoman"});
+Object.assign(titles.en, {"/algerie-ojaq/":"Algeria under the Ottoman Ojaq"});
+Object.assign(titles.es, {"/algerie-ojaq/":"Argelia bajo el Ojaq otomano"});

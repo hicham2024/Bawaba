@@ -1,11 +1,9 @@
 import { getStore } from '@netlify/blobs';
+import { authorizedAdmin, withAdminSecurity } from '../lib/admin-security.mjs';
 
-function authorized(req){
-  const key=req.headers.get('x-admin-key')||new URL(req.url).searchParams.get('key')||'';
-  return Boolean(process.env.WERO_ADMIN_KEY)&&key===process.env.WERO_ADMIN_KEY;
-}
+function authorized(req){return authorizedAdmin(req,process.env.WERO_ADMIN_KEY||'');}
 
-export default async (req)=>{
+const handler = async (req)=>{
   if(!authorized(req)) return new Response('Forbidden',{status:403});
   const requests=getStore('wero-requests');
   try{
@@ -42,3 +40,5 @@ export default async (req)=>{
     return new Response('Method not allowed',{status:405});
   }catch(e){return Response.json({error:'Erreur serveur'},{status:500});}
 };
+
+export default withAdminSecurity(handler);

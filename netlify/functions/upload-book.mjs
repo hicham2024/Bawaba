@@ -1,4 +1,5 @@
 import { getStore } from '@netlify/blobs';
+import { authorizedAdmin, withAdminSecurity } from '../lib/admin-security.mjs';
 
 const UPLOAD_SECRET=process.env.EBOOK_UPLOAD_SECRET||process.env.WERO_ADMIN_KEY||'';
 const books=['idrissides','almoravides','almohades','marinides'];
@@ -8,10 +9,10 @@ const MAX_PDF_SIZE=50*1024*1024;
 const MAX_CHUNK_SIZE=3*1024*1024;
 const json=(body,status=200)=>Response.json(body,{status});
 
-export default async (req)=>{
+const handler = async (req)=>{
   if(req.method!=='POST') return new Response('Method not allowed',{status:405});
   const url=new URL(req.url);
-  if(!UPLOAD_SECRET||url.searchParams.get('secret')!==UPLOAD_SECRET) return new Response('Forbidden',{status:403});
+  if(!authorizedAdmin(req, UPLOAD_SECRET)) return new Response('Forbidden',{status:403});
   const key=url.searchParams.get('key')||'';
   if(!allowed.has(key)) return new Response('Invalid key',{status:400});
   const action=url.searchParams.get('action')||'direct';
@@ -36,3 +37,5 @@ export default async (req)=>{
   }
   return new Response('Utilisez le téléversement segmenté.',{status:400});
 };
+
+export default withAdminSecurity(handler);

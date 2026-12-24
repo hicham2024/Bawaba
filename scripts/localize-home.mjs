@@ -9,7 +9,7 @@ const descriptions=['Découvrez l’histoire du Maroc et du Maghreb à travers l
 const locales=['fr_FR','en_GB','es_ES'];
 const month={يناير:0,فبراير:1,مارس:2,أبريل:3,ماي:4,يونيو:5,يوليوز:6,غشت:7,شتنبر:8,أكتوبر:9,نونبر:10,دجنبر:11};
 function dateLabel(s,lang){const m=s.match(/^(\d{1,2}) (\S+) (\d{4})$/);return m&&month[m[2]]!==undefined?new Intl.DateTimeFormat(lang,{dateStyle:'long',timeZone:'UTC'}).format(new Date(Date.UTC(+m[3],month[m[2]],+m[1]))):s}
-function articleURL(p,lang){if(p==='/zellige-marocain/'||p==='/maroc-protecteur-al-andalus/'||p==='/sahara-negociations-secretes/')return p+lang+'/';if(p==='/unesco-rayonnement-maroc/'&&lang==='fr')return p+'fr/';return p;}
+function articleURL(p,lang){if(p==='/zellige-marocain/'||p==='/maroc-protecteur-al-andalus/'||p==='/sahara-negociations-secretes/'||p==='/algerie-ojaq/')return p+lang+'/';if(p==='/unesco-rayonnement-maroc/'&&lang==='fr')return p+'fr/';return p;}
 function replaceScriptSection(html,regex,replacement){if(!regex.test(html))throw Error('Homepage template changed: '+regex);return html.replace(regex,replacement)}
 export function localizeHome(source,lang){
  const idx=langs.indexOf(lang), isAr=lang==='ar';

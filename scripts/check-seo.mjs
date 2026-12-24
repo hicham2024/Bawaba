@@ -78,6 +78,7 @@ const groups=[
  {ar:'/zellige-marocain/',fr:'/zellige-marocain/fr/',en:'/zellige-marocain/en/',es:'/zellige-marocain/es/'},
  {ar:'/ceuta-melilla/',fr:'/ceuta-melilla/fr/',en:'/ceuta-melilla/en/',es:'/ceuta-melilla/es/'},
  {ar:'/unesco-rayonnement-maroc/',fr:'/unesco-rayonnement-maroc/fr/'},
+  {ar:'/algerie-ojaq/',fr:'/algerie-ojaq/fr/',en:'/algerie-ojaq/en/',es:'/algerie-ojaq/es/'},
   {ar:'/maroc-protecteur-al-andalus/',fr:'/maroc-protecteur-al-andalus/fr/',en:'/maroc-protecteur-al-andalus/en/',es:'/maroc-protecteur-al-andalus/es/'}
 ];
 for(const group of groups){
@@ -111,9 +112,26 @@ for(const lang of ['ar','fr','en','es']){
  assert.ok(staticCarousel,'Missing static carousel '+lang);
  assert.match(staticCarousel,/<img\b[^>]*id="carouselImage"[^>]*src="[^"]+"[^>]*alt="[^"]+"/,'Missing cover '+lang);
  for(const id of ['carouselTag','carouselTitle','carouselDescription','carouselDate','carouselMeta'])assert.match(staticCarousel,new RegExp('id="'+id+'"[^>]*>[^<]+<'),'Empty carousel '+id+' '+lang);
- assert.match(staticCarousel,/id="carouselLink" href="\/algerie-ojaq\/"/,'Missing fallback article link '+lang);
+ const ojaqPath='/algerie-ojaq/'+(lang==='ar'?'':lang+'/');
+ assert.ok(staticCarousel.includes('id="carouselLink" href="'+ojaqPath+'"'),'Missing localized fallback article link '+lang);
+ assert.ok(html.includes('href="'+ojaqPath+'"'),'Missing localized catalogue link '+lang);
  const title=lang==='ar'?'الجزائر تحت حكم الأوجاق العثمانيين':titles[lang]['/algerie-ojaq/'];
  assert.ok(staticCarousel.includes(title),'Static carousel title not localized '+lang);
  assert.match(html,/try\{localStorage\.setItem\('bawaba-lang',uiLang\)\}catch\{\}/,'Storage errors must not block carousel');
 }
 console.log('Carousel fallback and localization checks passed in all four languages.');
+
+// Ojaq translations preserve all image assets and reference anchors.
+const ojaqBase=await readFile(new URL('algerie-ojaq/index.html',root),'utf8');
+const ojaqRefs=s=>[...s.matchAll(/\bid="fn\d+"/g)].map(m=>m[0]);
+const ojaqImages=s=>[...s.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(m=>m[1]);
+for(const lang of ['ar','fr','en','es']){
+ const p='algerie-ojaq/'+(lang==='ar'?'':lang+'/');
+ const article=await readFile(new URL(p+'index.html',root),'utf8');
+ assert.equal(ojaqRefs(article).length,18);
+ assert.deepEqual(ojaqRefs(article),ojaqRefs(ojaqBase));
+ assert.deepEqual(ojaqImages(article),ojaqImages(ojaqBase));
+ for(const code of ['ar','fr','en','es'])assert.ok(article.includes('href="/algerie-ojaq/'+(code==='ar'?'':code+'/')+'" lang="'+code+'"'));
+ assert.match(article,/<nav[^>]*class="article-languages"/);
+}
+console.log('Ojaq language navigation, document images and 18 references verified.');

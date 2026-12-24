@@ -103,3 +103,17 @@ for(const lang of ['fr','en','es']){
  assert.ok(urls.includes('https://bawaba.eu/'+lang+'/'));
 }
 console.log('Static homepage translations and catalogue checks passed.');
+
+// Regression: the first featured article must render without any client script.
+for(const lang of ['ar','fr','en','es']){
+ const html=await readFile(new URL((lang==='ar'?'':lang+'/')+'index.html',root),'utf8');
+ const staticCarousel=html.match(/<article class="feature-card"[^>]*>[\s\S]*?<\/article>/)?.[0];
+ assert.ok(staticCarousel,'Missing static carousel '+lang);
+ assert.match(staticCarousel,/<img\b[^>]*id="carouselImage"[^>]*src="[^"]+"[^>]*alt="[^"]+"/,'Missing cover '+lang);
+ for(const id of ['carouselTag','carouselTitle','carouselDescription','carouselDate','carouselMeta'])assert.match(staticCarousel,new RegExp('id="'+id+'"[^>]*>[^<]+<'),'Empty carousel '+id+' '+lang);
+ assert.match(staticCarousel,/id="carouselLink" href="\/algerie-ojaq\/"/,'Missing fallback article link '+lang);
+ const title=lang==='ar'?'الجزائر تحت حكم الأوجاق العثمانيين':titles[lang]['/algerie-ojaq/'];
+ assert.ok(staticCarousel.includes(title),'Static carousel title not localized '+lang);
+ assert.match(html,/try\{localStorage\.setItem\('bawaba-lang',uiLang\)\}catch\{\}/,'Storage errors must not block carousel');
+}
+console.log('Carousel fallback and localization checks passed in all four languages.');

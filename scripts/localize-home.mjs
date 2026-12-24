@@ -48,6 +48,24 @@ export function localizeHome(source,lang){
   const title=titles[lang][p],dest=articleURL(p,lang);
   return card.replace('href="'+p+'"','href="'+dest+'"').replace(/aria-label="[^"]*"/,'aria-label="'+escape(title+(dest===p?' ('+arabic+')':''))+'"').replace(/<h3>[\s\S]*?<\/h3>/,'<h3>'+escape(title)+'</h3>').replace(/<p>[\s\S]*?<\/p>/,'<p>'+escape(summaries[p][idx])+'</p>');
  });
+ // Translate the already populated fallback before JavaScript is available.
+ const rawSlides=source.match(/const featuredSlides=\[[\s\S]*?\n\s*\];/)?.[0];
+ const staticSlides=[...(rawSlides||'').matchAll(/\{tag:'[^']*',title:'[^']*',description:'[^']*',date:'[^']*',meta:'[^']*',image:'[^']*',url:'[^']*'\}/g)].map(([entry])=>Object.fromEntries([...entry.matchAll(/(\w+):'([^']*)'/g)].map(m=>[m[1],m[2]])));
+ if(!staticSlides.length)throw Error('Missing carousel fallback data');
+ const translatedSlide=fields=>({...fields,tag:trans(fields.tag),title:titles[lang][fields.url],description:summaries[fields.url][idx],date:trans(fields.date),meta:trans(fields.meta),url:articleURL(fields.url,lang)});
+ const first=translatedSlide(staticSlides[0]),prev=translatedSlide(staticSlides.at(-1)),next=translatedSlide(staticSlides[1]);
+ function replaceElementText(id,text){
+  const pattern=new RegExp('(<(?:span|h2|p)\\b[^>]*id="'+id+'"[^>]*>)[\\s\\S]*?(</(?:span|h2|p)>)');
+  if(!pattern.test(html))throw Error('Missing static carousel element: '+id);
+  html=html.replace(pattern,(_,start,end)=>start+escape(text)+end);
+ }
+ for(const [id,v] of Object.entries({carouselTag:first.tag,carouselTitle:first.title,carouselDescription:first.description,carouselDate:first.date,carouselMeta:first.meta,carouselPrevMeta:prev.meta,carouselNextMeta:next.meta}))replaceElementText(id,v);
+ for(const [id,slide] of Object.entries({carouselImage:first,carouselPrevImage:prev,carouselNextImage:next})){
+  const pattern=new RegExp('<img\\b[^>]*id="'+id+'"[^>]*>');
+  if(!pattern.test(html))throw Error('Missing static carousel image: '+id);
+  html=html.replace(pattern,tag=>tag.replace(/\balt="[^"]*"/,'alt="'+escape(slide.title)+'"'));
+ }
+ html=html.replace(/(<a\b[^>]*id="carouselLink"[^>]*href=")[^"]*"/,(_,start)=>start+escape(first.url)+'"');
  // Carousel entries use the same URL-keyed translations; preserve ordering and image assets.
  html=html.replace(/const featuredSlides=\[[\s\S]*?\n\s*\];/,block=>block.replace(/\{tag:'[^']*',title:'[^']*',description:'[^']*',date:'[^']*',meta:'[^']*',image:'[^']*',url:'[^']*'\}/g,entry=>{
   const fields=Object.fromEntries([...entry.matchAll(/(\w+):'([^']*)'/g)].map(m=>[m[1],m[2]])),p=fields.url;

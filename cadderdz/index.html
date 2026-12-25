@@ -26,8 +26,8 @@
     .topbar{ position:sticky; top:0; z-index:50; height:66px; background:var(--green-950); border-bottom:1px solid rgba(231,197,111,.35) }
     .topbar-inner{ width:min(1320px,calc(100% - 64px)); height:100%; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:28px }
     .brand{ color:#fff; text-decoration:none; font-size:17px; font-weight:800; white-space:nowrap }
-    .topnav{ height:100%; display:flex; align-items:stretch; gap:2px }
-    .topnav a{ position:relative; display:grid; place-items:center; padding:0 13px; color:rgba(255,255,255,.72); text-decoration:none; font-size:13px; transition:.18s ease }
+    .topnav{ height:100%; display:flex; align-items:stretch; gap:2px; min-width:0; overflow-x:auto; scrollbar-width:thin }
+    .topnav a{ flex:0 0 auto; position:relative; display:grid; place-items:center; padding:0 13px; color:rgba(255,255,255,.72); text-decoration:none; font-size:13px; transition:.18s ease }
     .topnav a::after{ content:""; position:absolute; inset:auto 12px 0; height:3px; background:transparent }
     .topnav a:hover,.topnav a.active{ color:#fff; background:rgba(255,255,255,.045) }
     .topnav a.active::after{ background:var(--gold) }
@@ -45,7 +45,7 @@
     .toolbar{ display:flex; justify-content:center; margin-top:25px }
     .toolbar .btn{ border:1px solid rgba(231,197,111,.7); color:#fff; background:rgba(255,255,255,.06); padding:.58rem 1.15rem; border-radius:999px; cursor:pointer; font-family:inherit; font-size:.92rem }
     .toolbar .btn:hover{ color:var(--green-950); background:var(--gold-soft) }
-    .hero-nav{ position:absolute; right:50%; bottom:0; width:min(1080px,calc(100% - 64px)); transform:translateX(50%); display:grid; grid-template-columns:repeat(7,1fr); background:rgba(9,44,40,.94); border:1px solid rgba(211,171,82,.76); border-bottom:0 }
+    .hero-nav{ position:absolute; right:50%; bottom:0; width:min(1080px,calc(100% - 64px)); transform:translateX(50%); display:grid; grid-auto-flow:column; grid-auto-columns:minmax(115px,1fr); overflow-x:auto; background:rgba(9,44,40,.94); border:1px solid rgba(211,171,82,.76); border-bottom:0 }
     .hero-nav a{ position:relative; min-height:66px; display:grid; place-items:center; padding:10px 8px; color:rgba(255,255,255,.86); text-align:center; text-decoration:none; font-size:14px; font-weight:700; border-inline-start:1px solid rgba(211,171,82,.35) }
     .hero-nav a:last-child{ border-inline-start:0 }
     .hero-nav a::after{ content:""; position:absolute; inset:auto 16px 0; height:4px; background:transparent }
@@ -109,9 +109,16 @@
       html{ scroll-padding-top:108px }.hero{ min-height:720px }.hero-inner{ width:calc(100% - 36px); min-height:630px } header.title{ padding:48px 0 130px }.eyebrow{ font-size:16px } h1{ font-size:clamp(36px,10vw,50px) }.subtitle{ font-size:16px }.hero-summary{ font-size:14px }.hero-nav{ width:calc(100% - 24px); display:flex; overflow-x:auto; scrollbar-width:none }.hero-nav a{ min-width:145px }
       .page{ width:calc(100% - 36px); padding-top:30px }.page>section{ padding:42px 0 24px } #intro p{ padding:28px 24px; font-size:17px } h2{ grid-template-columns:1fr; gap:10px; font-size:29px } h2::after{ margin:0 } h3{ font-size:21px } p,blockquote{ font-size:17px; line-height:2 }.fig-grid{ grid-template-columns:1fr }.doc-figure{ padding:9px }.keyline{ padding:22px 20px } #conclusion{ margin-inline:-18px; padding:40px 18px 28px }
     }
-  
+
     .verify-box{margin:1rem 0 1.65rem; padding:1rem 1.1rem; border-inline-start:4px solid var(--green-800); background:#f5eddf; overflow-wrap:anywhere}
     .verify-box h4,.verify-box p{margin:0 0 .4rem}.verify-box p:last-child{margin:0}.verify-status{font-weight:bold}
+    .evidence-details{margin:24px 0;background:#f8f1e5;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+    .evidence-details summary{cursor:pointer;padding:14px 20px;font-weight:800;color:var(--green-900);line-height:1.75}
+    .evidence-details summary:hover{background:#eee1cb}
+    .evidence-details .fig-grid{padding:0 12px 12px}
+    .evidence-details figcaption a{color:var(--green-900);text-decoration:underline}
+    .page>section a{overflow-wrap:anywhere}
+    @media print{.evidence-details{break-inside:avoid}.evidence-details summary{display:none}}
     .fig-grid{align-items:stretch}
     .fig-grid .doc-figure img{width:100%;height:clamp(240px,34vw,440px); max-height:none;object-fit:contain}
     @media(max-width:680px){.fig-grid .doc-figure img{height:auto;max-height:520px}}
@@ -122,7 +129,7 @@
     <div class="topbar-inner">
       <a class="brand" href="#page-top">بوابة البحوث التاريخية</a>
       <nav class="topnav" aria-label="التنقل الرئيسي">
-        <a href="#intro" class="active">المدخل</a><a href="#sec-1">المعاهدات</a><a href="#sec-2">السلاح</a><a href="#sec-3">الرواتب</a><a href="#sec-6">الاستسلام</a><a href="#sec-8">المغرب</a><a href="#sec-10">بريطانيا وطنجة</a><a href="#footnotes">المصادر</a>
+        <a href="#intro" class="active">المدخل</a><a href="#khalifa">خليفة السلطان</a><a href="#sec-1">المعاهدات</a><a href="#sec-2">السلاح</a><a href="#sec-3">الرواتب</a><a href="#sec-6">الاستسلام</a><a href="#sec-8">المغرب</a><a href="#royal-letter">رسالة السلطان</a><a href="#sec-10">بريطانيا وطنجة</a><a href="#death">الوفاة</a><a href="#footnotes">المصادر</a>
       </nav>
     </div>
   </header>
@@ -138,7 +145,7 @@
       </header>
     </div>
     <nav class="hero-nav print-hide" aria-label="فهرس الدراسة">
-      <a href="#intro" class="active">المدخل</a><a href="#sec-1">المعاهدات</a><a href="#sec-2">السلاح</a><a href="#sec-3">الرواتب</a><a href="#sec-6">الاستسلام</a><a href="#sec-10">بريطانيا وطنجة</a><a href="#footnotes">المصادر</a>
+      <a href="#intro" class="active">المدخل</a><a href="#khalifa">خليفة السلطان</a><a href="#sec-1">المعاهدات</a><a href="#sec-2">السلاح</a><a href="#sec-3">الرواتب</a><a href="#sec-6">الاستسلام</a><a href="#royal-letter">رسالة السلطان</a><a href="#sec-10">بريطانيا وطنجة</a><a href="#death">الوفاة</a><a href="#footnotes">المصادر</a>
     </nav>
   </section>
   <main class="article-shell">
@@ -152,6 +159,22 @@
 
     <div class="hr" role="separator" aria-hidden="true"></div>
 
+
+    <section id="khalifa">
+      <h2>عبد القادر خليفة السلطان المغربي</h2>
+      <p>بعد سقوط الجزائر سنة 1830، طلب عدد من سكان تلمسان الدخول تحت سلطان المغرب مولاي عبد الرحمن بن هشام. ويروي المؤرخ الفرنسي A. Cour أن عبد القادر، عقب دخوله تلمسان في بدايات إمارته، اتخذ لقب خليفة السلطان كما اتخذه والده محيي الدين من قبله، وأرسل بعثة ورسالة خضوع إلى مولاي عبد الرحمن، وأمر بأن تُقام الصلاة في المساجد باسم سلطان المغرب. وتؤكد أميرة كاثرين بنيسون في دراستها الأكاديمية المنشورة سنة 1996 أن عبد القادر قبل منصب خليفة السلطان المغربي مقابل الدعم الذي تلقاه من المملكة. ويورد Allan Christelow في كتابه الصادر سنة 2012، ص56، أن منصبه في بداية إمارته اعتُبر تابعاً لسلطان المغرب. <a id="ref23"></a><a href="#fn23" class="footnote-ref">[23]</a></p>
+      <p>ويذكر دي لا مارتينيير ولاكروا في كتابهما الصادر سنة 1894، ج1 ص489، أن عبد القادر تسلّم في تازة برنوس التولية الذي منحه إياه السلطان مولاي عبد الرحمن. <a id="ref24"></a><a href="#fn24" class="footnote-ref">[24]</a></p>
+      <details class="evidence-details"><summary>صور صفحات دراسة كور عن تلمسان (1908)، ص47–48</summary><div class="fig-grid"><figure class="doc-figure"><a href="/cadderdz/evidence/cour-1908-p47.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/cour-1908-p47.webp" alt="A. Cour، ص47: لقب خليفة السلطان"></a><figcaption>A. Cour، ص47: لقب خليفة السلطان · <a href="/cadderdz/evidence/cour-1908-p47.webp">الصورة الكاملة</a></figcaption></figure><figure class="doc-figure"><a href="/cadderdz/evidence/cour-1908-p48.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/cour-1908-p48.webp" alt="A. Cour، ص48: إمدادات المغرب"></a><figcaption>A. Cour، ص48: إمدادات المغرب · <a href="/cadderdz/evidence/cour-1908-p48.webp">الصورة الكاملة</a></figcaption></figure></div></details>
+      <h3>الدعم المغربي بالسلاح والمال في مراسلات 1838</h3>
+      <p>ينشر جورج يفر سنة 1919 نص رسالة عربية مؤرخة في جمادى الأولى 1254هـ/أغسطس 1838 إلى الحاج الطالب بن جلون بفاس. وفي ص94 ورد ذكر المدافع التي وعد بها السلطان:</p>
+      <blockquote>«وإذا وردت عليكم المدافع التي وعد بها مولانا نصره الله».</blockquote>
+      <p>وفي ص95 من الرسالة نفسها يأتي لقب الخليفة صريحاً:</p>
+      <blockquote>«بأمر مولانا الخليفة السيد الحاج عبد القادر أيده الله».</blockquote>
+      <p>وتذكر الرسالة وصول البارود والأخبية. وفي ص103 ينقل يفر عن مراسلات دوماس خبر وصول أربع قطع مدفعية إلى تلمسان، هدية من السلطان مولاي عبد الرحمن. كما يذكر الناصري في <em>الاستقصا</em>، ج9 ص44، الإمداد المتكرر بالخيل والسلاح والمال بواسطة ابن جلون وغيره. <a id="ref25"></a><a href="#fn25" class="footnote-ref">[25]</a></p>
+      <details class="evidence-details"><summary>النص العربي المطبوع للرسالة، ص94–95</summary><div class="fig-grid"><figure class="doc-figure"><a href="/cadderdz/evidence/yver-1919-p94.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/yver-1919-p94.webp" alt="Yver، ص94: ذكر المدافع التي وعد بها مولانا"></a><figcaption>Yver، ص94: ذكر المدافع التي وعد بها مولانا · <a href="/cadderdz/evidence/yver-1919-p94.webp">الصورة الكاملة</a></figcaption></figure><figure class="doc-figure"><a href="/cadderdz/evidence/yver-1919-p95.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/yver-1919-p95.webp" alt="Yver، ص95: عبارة مولانا الخليفة"></a><figcaption>Yver، ص95: عبارة مولانا الخليفة · <a href="/cadderdz/evidence/yver-1919-p95.webp">الصورة الكاملة</a></figcaption></figure></div></details>
+      <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p><a href="https://cinumedpub.mmsh.fr/RevueAfricaine/Pdf/1908_268_002.pdf#page=19">A. Cour، Revue africaine، 1908، ص46–48</a>؛ <a href="https://doi.org/10.1080/13629389608718262">Amira K. Bennison، دراسة 1996</a>؛ <a href="https://benisnassen.com/tribus/divers/doc.pdf#page=516">La Martinière وLacroix، ج1 ص489</a>؛ <a href="https://cinumedpub.mmsh.fr/RevueAfricaine/Pdf/1919_298_004.pdf#page=3">Georges Yver، Revue africaine، 1919، ص93–111</a>.</p></aside>
+    </section>
+
     <section id="sec-1">
 
 <h2>1) معاهدتا دي ميشيل والتافنة</h2>
@@ -161,6 +184,10 @@
 <h3>ب. معاهدة التافنة (1837)</h3>
 <blockquote lang="fr" dir="ltr">L’émir Abd el Kader reconnaît la souveraineté de la France en Afrique.</blockquote>
 <p>الترجمة: يعترف الأمير عبد القادر بسيادة فرنسا في إفريقيا. هذه صياغة المادة الأولى في النص الفرنسي المنشور. <a id="ref2"></a></p>
+<h3>المادة الأولى في النسخة العربية المصوّرة</h3>
+<blockquote>«الأمير عبد القادر يعرف حكم سلطنة فرانسا في افريقية.»</blockquote>
+<p>تورد الوثيقة الثنائية المحفوظة في الأرشيف العسكري الفرنسي تحت رقم GR 1 H 48 dossier 2 النصين معاً. وتحدد المادتان الثانية والثالثة نطاق الإدارة، بينما تنظم المواد 7 و9 و13–15 مسائل السلاح والساحل والتجارة. <a id="ref26"></a><a href="#fn26" class="footnote-ref">[26]</a></p>
+<details class="evidence-details"><summary>صورة النسخة العربية والفرنسية من معاهدة التافنة</summary><div class="fig-grid"><figure class="doc-figure"><a href="/cadderdz/evidence/tafna-1837.jpg" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/tafna-1837.jpg" alt="معاهدة التافنة، 30 مايو 1837، SHD GR 1 H 48 dossier 2. صورة صفحة من ملف Mucem ص16"></a><figcaption>معاهدة التافنة، 30 مايو 1837، SHD GR 1 H 48 dossier 2. صورة صفحة من ملف Mucem ص16 · <a href="/cadderdz/evidence/tafna-1837.jpg">الصورة الكاملة</a></figcaption></figure></div></details>
 <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p class="verify-status">نصّ منشور ووثيقة برقم حفظ أرشيفي</p><p>نص معاهدة التافنة، المواد 1–3 و13–15: <a href="https://mjp.univ-perp.fr/constit/dz1830.htm">النص الفرنسي الكامل – جامعة بربينيان</a>؛ النسخة الثنائية اللغة: Service historique de la Défense، GR 1 H 48 dossier 2، <a href="https://admin.mucem.org/wp-content/uploads/2025/07/Mucem_Dossierpedagogique_AbdelKader_V5.pdf#page=16">ملف معرض Mucem، ص 16</a>؛ <a href="https://upload.wikimedia.org/wikipedia/commons/f/f1/Abd-el-Kader-_sa_vie_politique_et_militaire_%28IA_abdelkadersavie00bellgoog%29.pdf#page=178">بلمار، ص 168</a>. <a href="#fn2">[2]</a></p></aside>
 <h3>ج. شهادة من <em>تحفة الزائر</em></h3>
 <blockquote>«ارتضى والدي الصلح مع الفرنسيين على أن يتركوا له ما وراء متيجة والتيطري.»</blockquote>
@@ -188,6 +215,13 @@
         وخلال حصار الزاوية التيجانية، أشار صراحةً: «قد حصلنا من الفرنسيين على ثلاثة مدافع، وهي الآن معنا في الحصار.»<a id="ref6"></a><a href="#fn6" class="footnote-ref"><sup>⁶</sup></a>
       </p>
 <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p class="verify-status">الاتفاق موثق؛ الرسائل غير مطابقة</p><p>شروط عبد القادر الملحقة باتفاق دي ميشيل: <a href="https://www.gutenberg.org/files/77174/77174-h/77174-h.htm">تشرشل، ص 51–54</a>؛ <a href="https://mjp.univ-perp.fr/constit/dz1830.htm">التافنة، المادتان 7 و9</a>. طلب المكاحل <a href="#fn4">[4]</a>، رسالة الشكر <a href="#fn5">[5]</a>، والمدافع في حصار الزاوية <a href="#fn6">[6]</a>؛ لم تُستكمل بياناتها الأرشيفية بعد.</p></aside>
+
+
+      <h3>شهادة تشرشل عن إرسال فرنسا المدافع والذخيرة لحصار عين ماضي (1838)</h3>
+      <p>يروي شارل هنري تشرشل في سيرة عبد القادر الصادرة سنة 1867، ص162، أن المارشال فالي (Valée) أرسل إليه مدافع وذخيرة أثناء حصار عين ماضي، في سياق مقاومة محمد التجاني للخضوع:</p>
+      <blockquote lang="en" dir="ltr">He sent him cannon and ammunition to assist him in the siege of Ain Maadi.</blockquote>
+      <p>الترجمة: أرسل إليه مدافع وذخيرة لمساعدته في حصار عين ماضي. ويضيف تشرشل أن هذه المساعدة جاءت في وقت حاسم للحصار. <a id="ref27"></a><a href="#fn27" class="footnote-ref">[27]</a></p>
+      <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p><a href="https://www.gutenberg.org/files/77174/77174-h/77174-h.htm">Charles Henry Churchill, The Life of Abdel Kader, 1867، ص162</a>؛ ص51–54 في شروط اتفاق دي ميشيل؛ <a href="https://mjp.univ-perp.fr/constit/dz1830.htm">التافنة، المادتان 7 و9</a>.</p></aside>
 
     </section>
 
@@ -245,6 +279,10 @@
 
       <h3 id="lettre-bordeaux-1871">رسالة بوردو، 3 يناير 1871</h3>
       <p>ينقل رين رسالةً إلى الحكومة الفرنسية يتمنى فيها عبد القادر لها النصر، ويستنكر استخدام اسمه وختمه للتحريض ضدها. ونشرت <a href="https://jbc.bj.uj.edu.pl/Content/659833/0072_NDIGCZAS040439_106742390.pdf#page=3">صحيفة ألمانية معاصرة</a> ترجمةً للنص أيضًا. هذه رسالة إلى الفرنسيين. وهي أقوى لتوثيق موقفه من فرنسا في تلك الحرب من الردّ المتداول على بسمارك. <a href="https://www.miages-djebels.org/IMG/pdf/Insurrection_1871a.pdf#page=112">نص رسالة بوردو عند رين، ص 110</a>.</p>
+
+      <h3>مرجع المراسلات الدبلوماسية في دمشق</h3>
+      <p>تحفظ وزارة الخارجية الفرنسية مجموعة مراسلات دمشق عن الفترة 1868–1872 تحت الرقم 67CPC/10. ويمكن الرجوع إلى فهرس المجموعة إلى جانب نص رسالة بوردو المنشور عند لويس رين، ص110. <a id="ref34"></a><a href="#fn34" class="footnote-ref">[34]</a></p>
+
     </section>
 
     <section id="sec-6">
@@ -283,15 +321,33 @@
     <section id="sec-8">
 
 <h2>8) مشروع إزاحة السلطان المغربي عبد الرحمن في رواية فيلياس (1844–1847)</h2>
-<p>نشر أشيل إتيان فيلياس شهادته في باريس سنة 1860، بعد الأحداث التي يصفها بسنوات. وتعود الصفحتان 165 و166 إلى المرحلة التي أعقبت هزيمة إيسلي ومعاهدة طنجة سنة 1844 وانتهت بتسليم الأمير نفسه للفرنسيين في ديسمبر 1847. سنة 1860 هي تاريخ النشر، لا تاريخ المشروع المنسوب إليه. <a id="ref19"></a><a href="#fn19">[19]</a></p>
-<h3>قراءة الصفحة 165</h3>
+<p>نشر أشيل إتيان فيلياس شهادته في باريس سنة 1860، بعد الأحداث التي يصفها بسنوات. وتعود الصفحتان 337 و338 من كتاب <em>تاريخ احتلال الجزائر واستعمارها (1830–1860)</em> إلى المرحلة التي أعقبت هزيمة إيسلي ومعاهدة طنجة سنة 1844 وانتهت بتسليم الأمير نفسه للفرنسيين في ديسمبر 1847. سنة 1860 هي تاريخ النشر، لا تاريخ المشروع المنسوب إليه. <a id="ref19"></a><a href="#fn19">[19]</a></p>
+<h3>قراءة الصفحة 337</h3>
 <blockquote lang="fr" dir="ltr">Abd-el-Kader songea à faire tourner à son profit le mécontentement général. Ne pouvant nous arracher la Régence, il convoita l’empire du Maroc.</blockquote>
 <p>يقول فيلياس إن عبد القادر فكّر في توظيف السخط العام لمصلحته، وإنه تطلع إلى حكم المغرب بعد تعذّر انتزاع إيالة الجزائر من الفرنسيين.</p>
-<h3>قراءة الصفحة 166</h3>
+<h3>قراءة الصفحة 338</h3>
 <p>تستكمل الصفحة رواية تدخّل الجيش المغربي واضطرار الأمير إلى الرجوع نحو الحدود. ثم يعرض فيلياس ظروف التسليم لفرنسا وشروط الانتقال إلى الإسكندرية أو عكا. ولضبط التاريخ، يُعتمد ديسمبر 1847 للتسليم، لا نوفمبر الوارد في روايته.</p>
-<div class="fig-grid"><figure class="doc-figure"><img src="images/fillias-166.jpg" alt="ص 165 من كتاب فيلياس"><figcaption>أشيل فيلياس، ص 165.</figcaption></figure><figure class="doc-figure"><img src="images/fillias-165.jpg" alt="ص 166 من كتاب فيلياس"><figcaption>أشيل فيلياس، ص 166.</figcaption></figure></div>
-<aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p class="verify-status">الصفحتان مقروءتان؛ الرواية تحتاج مقابلة مستقلة</p><p>Achille Étienne Fillias, <em>L’Espagne et le Maroc en 1860</em>, Paris, Poulet-Malassis et De Broise, 1860، ص 165–166. <a href="https://books.google.com/books/about/L_Espagne_et_le_Maroc_en_1860.html?id=OeYAAAAAYAAJ">النسخة المفهرسة في Google Books</a>؛ <a href="https://openlibrary.org/works/OL7851479W/L%27_Espagne_et_le_Maroc_en_1860">بيانات الطبعة والفهرس الرقمي</a>. <a href="#fn19">[19]</a></p></aside>
+<details class="evidence-details"><summary>الصفحتان من الطبعة الصحيحة (1860)، ص337–338</summary><div class="fig-grid"><figure class="doc-figure"><a href="/cadderdz/evidence/fillias-1860-p337.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/fillias-1860-p337.webp" alt="Achille Fillias، تاريخ احتلال الجزائر واستعمارها، ص337"></a><figcaption>Achille Fillias، تاريخ احتلال الجزائر واستعمارها، ص337 · <a href="/cadderdz/evidence/fillias-1860-p337.webp">الصورة الكاملة</a></figcaption></figure><figure class="doc-figure"><a href="/cadderdz/evidence/fillias-1860-p338.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/fillias-1860-p338.webp" alt="Achille Fillias، تاريخ احتلال الجزائر واستعمارها، ص338"></a><figcaption>Achille Fillias، تاريخ احتلال الجزائر واستعمارها، ص338 · <a href="/cadderdz/evidence/fillias-1860-p338.webp">الصورة الكاملة</a></figcaption></figure></div></details>
+<aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p class="verify-status">المرجع مصحح وفق صورة طبعة 1860</p><p>Achille Fillias, <em>Histoire de la conquête et de la colonisation de l’Algérie (1830–1860)</em>, Paris, Arnauld de Vresse, 1860، ص337–338. <a href="https://archive.org/details/bub_gb_ExBDAAAAcAAJ/page/n341/mode/1up">قراءة الصفحتين في الطبعة الأصلية</a>. <a href="#fn19">[19]</a></p></aside>
 
+    </section>
+
+
+    <section id="isly-letter">
+      <h2>رسالة بيجو إلى ابن السلطان المغربي بعد إيسلي (1844)</h2>
+      <p>في 16 أغسطس 1844، عقب معركة إيسلي، بعث المارشال بيجو رسالة إلى سيدي محمد بن عبد الرحمن بن هشام، ابن السلطان المغربي. وفي الترجمة الفرنسية المنشورة للمراسلة ورد هذا التحذير بشأن عبد القادر، ص389:</p>
+      <blockquote lang="fr" dir="ltr">Redoute ce serpent aux brillantes couleurs qui a su te séduire et que tu as placé dans ton sein par générosité et par bienveillance.</blockquote>
+      <p>الترجمة: احذر هذا الثعبان زاهي الألوان الذي استطاع استمالتك، والذي آويته في صدرك كرمًا منك وإحسانًا. وقبل هذه العبارة، في ص387–388، يروي بيجو أن عبد القادر تطلع إلى ملك أجداد المخاطَب ووجد له أنصاراً بين رؤساء المملكة، ويحذره من قيادة حركة ضد سلطة سلطان المغرب. <a id="ref28"></a><a href="#fn28" class="footnote-ref">[28]</a></p>
+      <p>وفي رسالة أخرى مؤرخة في 15 مارس 1845 إلى السيدة إليزيه دي مونتانياك، يصف لوسيان دي مونتانياك عبد القادر بالثعبان ويتحدث عن حيرة السلطان في كيفية التخلص منه، كما ورد في كتاب رسائله المنشور سنة 1885، ص462–463. <a id="ref29"></a><a href="#fn29" class="footnote-ref">[29]</a></p>
+      <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p><a href="https://www.hesperis-tamuda.com/Downloads/1940-1949/Hesp%C3%A9ris%20Tamuda%201948.pdf#page=394">Jacques Caillé، Au lendemain de la bataille d’Isly. Correspondance inédite، Hespéris، 1948، ص385–390، وخاصة ص389</a>؛ محفوظات مفوضية طنجة، fonds ancien، 1re section، correspondance politique، carton 3 (1843–1849)، ترجمة Léon Roches. <a href="https://archive.org/details/lettresdunsoldat00montuoft/page/462/mode/2up">Montagnac، Lettres d’un soldat، ص459 و462–463</a>.</p></aside>
+    </section>
+    <section id="royal-letter">
+      <h2>رسالة السلطان مولاي عبد الرحمن: موقفه من عبد القادر (1847)</h2>
+      <p>بعث السلطان مولاي عبد الرحمن إلى ابنه سيدي محمد رسالة في 4 رجب 1263هـ. نشر إسماعيل حامت نصها ضمن الوثيقة رقم 29 في كتاب <em>الحكومة المغربية واحتلال الجزائر</em>، طبعة 2011، ص159–161. جاء فيها:</p>
+      <blockquote>«وعلمنا ما صدر من الغادر الناكث عبد القادر، أهلكه الله بغدرته، وأخذه بحوله وقوته».</blockquote>
+      <p>ثم يتحدث السلطان عن الهجوم على المحلة التي وُجّهت إلى الريف ومشاركة قبائل من الريف مع عبد القادر، وعن تفريق كلمة القبائل وإثارة الشقاق بينها. وفي ص161 يقارن هذه الواقعة بواقعة النصارى بوجدة ويعدّها أشد وطأة عليه. هذه رسالة السلطان نفسه إلى ابنه بشأن تطورات النزاع. <a id="ref30"></a><a href="#fn30" class="footnote-ref">[30]</a></p>
+      <details class="evidence-details"><summary>صور نص الرسالة السلطانية في الطبعة العربية، ص159 و161</summary><div class="fig-grid"><figure class="doc-figure"><a href="/cadderdz/evidence/hamet-doc29-p159.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/hamet-doc29-p159.webp" alt="إسماعيل حامت، الوثيقة 29، ص159: الغادر الناكث عبد القادر"></a><figcaption>إسماعيل حامت، الوثيقة 29، ص159: الغادر الناكث عبد القادر · <a href="/cadderdz/evidence/hamet-doc29-p159.webp">الصورة الكاملة</a></figcaption></figure><figure class="doc-figure"><a href="/cadderdz/evidence/hamet-doc29-p161.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/hamet-doc29-p161.webp" alt="الوثيقة 29، ص161: ختام الرسالة وتاريخها 4 رجب 1263هـ"></a><figcaption>الوثيقة 29، ص161: ختام الرسالة وتاريخها 4 رجب 1263هـ · <a href="/cadderdz/evidence/hamet-doc29-p161.webp">الصورة الكاملة</a></figcaption></figure></div></details>
+      <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p><a href="https://archive.org/download/AL-Hokouma.AL-Maghribiya/kitab.pdf#page=157">إسماعيل حامت، الحكومة المغربية واحتلال الجزائر، إعداد وتقديم علي تابليت، 2011، الوثيقة 29، ص159–161</a>؛ النص العربي المطبوع للرسالة. التاريخ الهجري المثبت: 4 رجب 1263هـ؛ طبعة حامت تورد 18 يونيو 1847، وتحيل بنيسون إلى 21 يونيو في تحويلها، ص187 حاشية 136 (DAR: TA، Sultan to Sidi Muhammad).</p></aside>
     </section>
 
     <section id="sec-9">
@@ -303,6 +359,13 @@
 <figure class="doc-figure"><img src="images/epalza-melilla-letter.png" alt="صورة الوثيقة 11 من دراسة إيبالزا وبوعزيز"><figcaption>الوثيقة 11، ص 70: رسالة عبد القادر إلى حاكم مليلية دو بينيتو.</figcaption></figure>
 <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p class="verify-status">الصفحة المصوّرة مقروءة؛ الفهرس الأكاديمي يؤكد الكتاب</p><p>ميكيل دي إيبالزا ويحيى بوعزيز، <em>الجديد في علاقات الأمير عبد القادر مع إسبانيا وحكامها العسكريين بمليلية</em>، دار البعث، قسنطينة، 1982، الوثيقة 11، ص 70. <a href="https://argelina.ua.es/article/view/2015-n1-argelia-y-los-estudios-arabes-en-alicante-i-mikel-de-epa">توثيق الطبعة العربية والفرنسية – جامعة أليكانتي</a>؛ <a href="https://rua.ua.es/server/api/core/bitstreams/ef54c17e-c62f-480a-a4d0-99111dda0449/content#page=4">دراسة إيبالزا عن مراسلات 1847</a>. <a href="#fn21">[21]</a></p></aside>
 
+
+      <h3>رسالة عبد القادر إلى ملكة إسبانيا إيزابيلا الثانية (28 أبريل 1847)</h3>
+      <p>نشر الباحث ميكيل دي إيبالزا سنة 1982 دراسة في مراسلات عبد القادر مع إسبانيا، مستنداً إلى محفوظات الأرشيف التاريخي الوطني الإسباني، قسم Estado، legajo 5802. وتورد ص235، الحاشية 17، رسالة إلى الملكة إيزابيلا الثانية مؤرخة 28 أبريل 1847، يطلب فيها عبد القادر وساطتها من أجل صلح مع فرنسا، ويقول في النص الفرنسي المنشور الذي يحمل ختمه:</p>
+      <blockquote lang="fr" dir="ltr">Je vous prend aujourdhui pour ma protectice</blockquote>
+      <p>الترجمة: أتخذك اليوم حامية لي. وفي 6 يونيو من السنة نفسها يناقش رئيس الحكومة الإسبانية باتشيكو في مراسلته إلى السفير الإسباني في باريس إمكان الاستفادة السياسية من مشاريعه في المغرب أو الجزائر، ويتناول وضعه السياسي. وفي يونيو تجددت اتصالات عبد القادر بشأن الوساطة، ثم جاءت مراسلته لحاكم مليلية في يوليو. <a id="ref31"></a><a href="#fn31" class="footnote-ref">[31]</a></p>
+      <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p><a href="https://rua.ua.es/server/api/core/bitstreams/ef54c17e-c62f-480a-a4d0-99111dda0449/content#page=5">Míkel de Epalza، الدراسة المنشورة سنة 1982، ص231–239؛ رسالة الملكة ص235 والحاشية 17، ومراسلة باتشيكو ص236–237</a>؛ <a href="https://pares.cultura.gob.es/metapares/vistaunica?id=32327363">الفهرس الببليوغرافي في PARES</a>.</p></aside>
+
     </section>
 
     <section id="sec-10">
@@ -310,13 +373,30 @@
 <h2>10) مشروع التنازل لبريطانيا عن طنجة في رواية فيلياس</h2>
 <blockquote lang="fr" dir="ltr">Ce fut alors qu’Abd-El-Kader conçut le projet de renverser Abd-Er-Rhamann. Maître de l’empire, il cédait à la Grande-Bretagne le port de Tanger, si ardemment convoité par elle.</blockquote>
 <p>الترجمة: عندئذ تصوّر عبد القادر مشروع الإطاحة بعبد الرحمن؛ ولو أصبح سيد الإمبراطورية لتنازل لبريطانيا العظمى عن ميناء طنجة الذي كانت تطمع فيه بشدة. ويواصل المؤلف أن السلطان أدرك الخطر وأخرج منافسه من المملكة، مما أحبط المشروع في روايته. <a id="ref22"></a><a href="#fn22">[22]</a></p>
-<p>التنازل هنا مشروط باستيلاء الأمير على الحكم. ومن وجهة النظر المغربية، تربط الرواية بين مطمع خارجي في ميناء طنجة ومشروع داخلي لإزاحة السلطان عقب أزمة 1844. وترد فكرة إزاحة السلطان أيضًا في ص 165–166 من الكتاب نفسه؛ وهذا اتساق داخل رواية واحدة، لا شهادة ثانية على اتفاق مع بريطانيا.</p>
+<p>التنازل هنا مشروط باستيلاء الأمير على الحكم. ومن وجهة النظر المغربية، تربط الرواية بين مطمع خارجي في ميناء طنجة ومشروع داخلي لإزاحة السلطان عقب أزمة 1844. وترد فكرة إزاحة السلطان أيضًا في ص337–338 من كتاب آخر للمؤلف نفسه، <a href="#sec-8">تاريخ احتلال الجزائر واستعمارها</a>.</p>
 <figure class="doc-figure"><img src="images/fillias-tangier-britain.png" alt="صفحتا 8 و9 من كتاب فيلياس"><figcaption>أشيل فيلياس، ص 8–9؛ الفقرة المتعلقة بمشروع التنازل المشروط عن طنجة.</figcaption></figure>
 <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p class="verify-status">النص الفرنسي في الصورة مطابق لمضمون الرواية</p><p>Achille Étienne Fillias, <em>L’Espagne et le Maroc en 1860</em>، 1860، ص 8–9، والهامش أسفل ص 9. <a href="https://books.google.com/books/about/L_Espagne_et_le_Maroc_en_1860.html?id=OeYAAAAAYAAJ">فهرس الكتاب الأصلي</a>؛ <a href="https://openlibrary.org/works/OL7851479W/L%27_Espagne_et_le_Maroc_en_1860">بيانات الطبعة الرقمية</a>. <a href="#fn22">[22]</a></p></aside>
+
+
+      <h3>الاتصالات البريطانية المبكرة (1835–1836)</h3>
+      <p>تورد أميرة بنيسون في كتابها الصادر سنة 2002، ص93، مراسلة قنصل بريطانيا في طنجة بتاريخ 10 أكتوبر 1835 عن طموح عبد القادر إلى عرش فاس من خلال تفوقه العسكري في تلمسان (FO52/39، Hay to R. W. Hay). <a id="ref32"></a><a href="#fn32" class="footnote-ref">[32]</a> وفي دراسة رافائيل دانزيغر عن الاتصالات السرية مع البريطانيين والأمريكيين في 1835–1836، ص48–49، يرد عرض امتياز تجاري حصري لبريطانيا في ميناء من المجال الجزائري وطلب الوساطة مع فرنسا كخيار بديل. وكانت محاولة الاتفاق البريطاني غير ناجحة. <a id="ref33"></a><a href="#fn33" class="footnote-ref">[33]</a></p>
+      <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p><a href="https://opac.feb.uinjkt.ac.id/repository/f6949d527815bbac74337119b028cd42.pdf#page=112">Amira K. Bennison, Jihad and its Interpretations in Pre-Colonial Morocco، 2002، ص93</a>؛ <a href="https://www.persee.fr/doc/remmm_0035-1474_1974_num_18_1_1283?pageId=T1_48">Raphaël Danziger، 1974، ص48–49</a>.</p></aside>
 
     </section>
 
     <div class="hr" role="separator" aria-hidden="true"></div>
+
+
+    <section id="death">
+      <h2>مرض عبد القادر ووفاته في رواية ابنه والبرقية المعاصرة</h2>
+      <p>في فصل «ذكر مرضه ووفاته وما يتعلق بهما» من كتاب <em>تحفة الزائر</em>، ج2، ص246–247، يصف محمد بن عبد القادر آخر أيام والده في قصر دُمّر قرب دمشق. ويذكر في ص247:</p>
+      <blockquote>«ورم في خصيتيه يمنعه من الاسراع في المشي».</blockquote>
+      <p>ويتحدث عن تدخل الأطباء لإخراج السائل المتجمع، ثم احتباس البول وتدهور قواه واستمرار العلاج خمسة وعشرين يوماً. وفي نهاية الرواية يذكر نقل الجثمان إلى دمشق والصلاة عليه ودفنه عند الشيخ محيي الدين ابن عربي في الصالحية. <a id="ref35"></a><a href="#fn35" class="footnote-ref">[35]</a></p>
+      <details class="evidence-details"><summary>صفحتا تحفة الزائر المصورتان بجودة عالية، ج2، ص246–247</summary><div class="fig-grid"><figure class="doc-figure"><a href="/cadderdz/evidence/tuhfat-v2-p246.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/tuhfat-v2-p246.webp" alt="تحفة الزائر، ج2، ص246، طبعة الإسكندرية 1903"></a><figcaption>تحفة الزائر، ج2، ص246، طبعة الإسكندرية 1903 · <a href="/cadderdz/evidence/tuhfat-v2-p246.webp">الصورة الكاملة</a></figcaption></figure><figure class="doc-figure"><a href="/cadderdz/evidence/tuhfat-v2-p247.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/tuhfat-v2-p247.webp" alt="تحفة الزائر، ج2، ص247، رواية المرض والوفاة"></a><figcaption>تحفة الزائر، ج2، ص247، رواية المرض والوفاة · <a href="/cadderdz/evidence/tuhfat-v2-p247.webp">الصورة الكاملة</a></figcaption></figure></div></details>
+      <p>ونشرت صحيفة <em>L’Écho saumurois</em> يوم 29 مايو 1883، العدد 127، ص2، برقية لابنه محمد من دمشق مؤرخة 26 مايو، إلى الرئيس الفرنسي جول غريفي، نقلتها وكالة Havas. أخبر فيها بوفاة والده في الليلة السابقة عند منتصف الليل وأعلن اختياره لرئاسة الأسرة، وعبّر عن تعلقه الشخصي بالحكومة الفرنسية. وتورد طبعة تحفة الزائر تاريخ 24 مايو، بينما تسند البرقية المعاصرة تاريخ 26 مايو 1883. <a id="ref36"></a><a href="#fn36" class="footnote-ref">[36]</a></p>
+      <details class="evidence-details"><summary>صورة الصحيفة المعاصرة المؤرخة في 29 مايو 1883</summary><div class="fig-grid"><figure class="doc-figure"><a href="/cadderdz/evidence/echo-saumurois-1883-p2.webp" aria-label="فتح الصورة بحجمها الكامل"><img loading="lazy" decoding="async" src="/cadderdz/evidence/echo-saumurois-1883-p2.webp" alt="L’Écho saumurois، العدد 127، ص2، برقية وفاة عبد القادر من دمشق"></a><figcaption>L’Écho saumurois، العدد 127، ص2، برقية وفاة عبد القادر من دمشق · <a href="/cadderdz/evidence/echo-saumurois-1883-p2.webp">الصورة الكاملة</a></figcaption></figure></div></details>
+      <aside class="verify-box"><h4>المصدر وطريقة التحقق</h4><p><a href="https://mc.dlib.nyu.edu/files/books/aub_aco000610/aub_aco000610_hi.pdf#page=253">تحفة الزائر، ج2، ص246–247، المكتبة الرقمية للجامعة الأميركية في بيروت وجامعة نيويورك</a>؛ <a href="https://archives.ville-saumur.fr/_depot_amsaumur/_depot_arko/fonds/echo_saumurois/pdf/1883/FRAC049328_ECHSAU_1883_05_29.pdf#page=2">L’Écho saumurois، 29/05/1883، ص2، الأرشيف البلدي لسومور</a>.</p></aside>
+    </section>
 
     <section id="conclusion">
 <h2>خاتمة: بين الأسطورة والوثيقة</h2>
@@ -348,17 +428,31 @@
         <li id="fn16"><a href="https://benjaminstora.univ-paris13.fr/index.php/articlesrecents/251-lemir-abd-el-kader-guerrier-lucide-savant-melancolique.html">بنجامان ستورا، محاضرة 2011</a>؛ <a href="https://godf.org/wp-content/uploads/2023/05/Extraits-du-colloque-du-14-mai-2011-a-Vendome-Abdelkader-Musulman-et-Franc-macon.pdf#page=16">وثائق ندوة المشرق الأعظم الفرنسي</a>. <a href="#ref16" class="back-ref">↩︎</a></li>
         <li id="fn17"><a href="https://www.larousse.fr/encyclopedie/personnage/Abd%20el-Kader/103760">لاروس، 100 ألف فرنك سنويًا</a>. <a href="#ref17" class="back-ref">↩︎</a></li>
         <li id="fn18"><a href="https://www.larousse.fr/archives/grande-encyclopedie/page/18">لاروس الكبرى، تسلسل الزيادة</a>؛ <a href="https://www.persee.fr/doc/rhmc_0048-8003_1972_num_19_2_2203?pageId=T1_261">مارسيل إميريت، ص 261، مبلغ 150 ألف فرنك في دمشق</a>. <a href="#ref18" class="back-ref">↩︎</a></li>
-        <li id="fn19">Achille Étienne Fillias, <em>L’Espagne et le Maroc en 1860</em>, Paris, Poulet-Malassis et De Broise, 1860, pp. 165–166. <a href="#ref19" class="back-ref">↩︎</a></li>
+        <li id="fn19"><a href="https://archive.org/details/bub_gb_ExBDAAAAcAAJ/page/n341/mode/1up">Achille Fillias, Histoire de la conquête et de la colonisation de l’Algérie (1830–1860), Paris, Arnauld de Vresse, 1860, pp.337–338.</a> <a href="#ref19" class="back-ref">↩︎</a></li>
         <li id="fn20"><a href="https://gallica.bnf.fr/ark:/12148/bpt6k5674865q">غاليكا، مادة محفل هنري الرابع، 1861</a>. <a href="#ref20" class="back-ref">↩︎</a></li>
         <li id="fn21"><a href="https://argelina.ua.es/article/view/2015-n1-argelia-y-los-estudios-arabes-en-alicante-i-mikel-de-epa">إيبالزا وبوعزيز، وثيقة 11، ص 70</a>؛ <a href="https://rua.ua.es/server/api/core/bitstreams/ef54c17e-c62f-480a-a4d0-99111dda0449/content#page=4">مراسلات 1847، دراسة جامعة أليكانتي</a>. <a href="#ref21" class="back-ref">↩︎</a></li>
         <li id="fn22">Achille Étienne Fillias, <em>L’Espagne et le Maroc en 1860</em>, Paris, Poulet-Malassis et De Broise, 1860, pp. 8–9. <a href="#ref22" class="back-ref">↩︎</a></li>
+              <li id="fn23"><a href="https://cinumedpub.mmsh.fr/RevueAfricaine/Pdf/1908_268_002.pdf#page=19">A. Cour, «L’occupation marocaine de Tlemcen (septembre 1830 – janvier 1836)», Revue africaine 268, 1908, pp.46–48</a>؛ <a href="https://doi.org/10.1080/13629389608718262">Amira K. Bennison, “Dynamics of rule and opposition in nineteenth century North Africa,” 1996</a>؛ Allan Christelow, <em>Algerians without Borders</em>, 2012, p.56. <a href="#ref23" class="back-ref">↩︎</a></li>
+        <li id="fn24"><a href="https://benisnassen.com/tribus/divers/doc.pdf#page=516">H.-M.-P. de La Martinière et N. Lacroix, Documents pour servir à l&#x27;étude du Nord-Ouest africain, t.I, 1894, p.489</a>؛ <a href="https://gallica.bnf.fr/ark:/12148/bpt6k1060665">فهرس المكتبة الوطنية الفرنسية</a>. <a href="#ref24" class="back-ref">↩︎</a></li>
+        <li id="fn25"><a href="https://cinumedpub.mmsh.fr/RevueAfricaine/Pdf/1919_298_004.pdf#page=3">Georges Yver, «Abd El Kader et le Maroc en 1838», Revue africaine 298, 1919, pp.93–111، ولا سيما ص94–95 و103</a>؛ <a href="https://qurangallery.com/maktabah/book/6627/p/1603">الناصري، الاستقصا، ج9، ص44</a>. <a href="#ref25" class="back-ref">↩︎</a></li>
+        <li id="fn26"><a href="https://admin.mucem.org/wp-content/uploads/2025/07/Mucem_Dossierpedagogique_AbdelKader_V5.pdf#page=16">Service historique de la Défense، GR 1 H 48 dossier 2؛ صورة الوثيقة الثنائية في ملف Mucem ص16</a>؛ <a href="https://asjp.cerist.dz/en/downArticle/585/7/2/159145#page=7">محمد رزق، 2014، ص146–147، النص العربي المطبوع</a>؛ <a href="https://opac.feb.uinjkt.ac.id/repository/f6949d527815bbac74337119b028cd42.pdf#page=112">Bennison، 2002، ص93–94</a>. <a href="#ref26" class="back-ref">↩︎</a></li>
+        <li id="fn27"><a href="https://www.gutenberg.org/files/77174/77174-h/77174-h.htm">Charles Henry Churchill, The Life of Abdel Kader, 1867, p.162</a>؛ Marcel Émerit, <em>L’Algérie à l’époque d’Abd-el-Kader</em>، ص197. <a href="#ref27" class="back-ref">↩︎</a></li>
+        <li id="fn28"><a href="https://www.hesperis-tamuda.com/Downloads/1940-1949/Hesp%C3%A9ris%20Tamuda%201948.pdf#page=394">Jacques Caillé, «Au lendemain de la bataille d’Isly. Correspondance inédite», Hespéris, t. XXXV, 1948, pp.383–401, lettre pp.385–390, p.389.</a> <a href="#ref28" class="back-ref">↩︎</a></li>
+        <li id="fn29"><a href="https://archive.org/details/lettresdunsoldat00montuoft/page/462/mode/2up">Lucien de Montagnac, Lettres d’un soldat, 1885, pp.459, 462–463.</a> <a href="#ref29" class="back-ref">↩︎</a></li>
+        <li id="fn30"><a href="https://archive.org/download/AL-Hokouma.AL-Maghribiya/kitab.pdf#page=157">إسماعيل حامت، الحكومة المغربية واحتلال الجزائر، 2011، الوثيقة 29، ص159–161</a>؛ <a href="https://opac.feb.uinjkt.ac.id/repository/f6949d527815bbac74337119b028cd42.pdf#page=206">Bennison، 2002، ص187، الحاشية 136 (إحالة إلى الأرشيف الملكي المغربي)</a>. <a href="#ref30" class="back-ref">↩︎</a></li>
+        <li id="fn31"><a href="https://rua.ua.es/server/api/core/bitstreams/ef54c17e-c62f-480a-a4d0-99111dda0449/content#page=5">Míkel de Epalza, “Nota sobre la correspondencia inédita del emir Abdelkáder de Argelia con España, en vísperas de su rendición (1847)”, 1982, pp.231–239, p.235 n.17, pp.236–237</a>؛ AHN Estado legajo 5802. <a href="#ref31" class="back-ref">↩︎</a></li>
+        <li id="fn32"><a href="https://opac.feb.uinjkt.ac.id/repository/f6949d527815bbac74337119b028cd42.pdf#page=112">Amira K. Bennison, Jihad and its Interpretations in Pre-Colonial Morocco, 2002, p.93</a>؛ <a href="https://opac.feb.uinjkt.ac.id/repository/f6949d527815bbac74337119b028cd42.pdf#page=197">حاشية 69، FO52/39، Hay to R. W. Hay، 10 October 1835</a>. <a href="#ref32" class="back-ref">↩︎</a></li>
+        <li id="fn33"><a href="https://www.persee.fr/doc/remmm_0035-1474_1974_num_18_1_1283?pageId=T1_48">Raphaël Danziger, “Abd Al-Qadir’s first overtures to the British and the Americans (1835–1836)”, Revue de l’Occident musulman et de la Méditerranée, no18, 1974, pp.45–63، ص48–49.</a> <a href="#ref33" class="back-ref">↩︎</a></li>
+        <li id="fn34"><a href="https://www.miages-djebels.org/IMG/pdf/Insurrection_1871a.pdf#page=112">Louis Rinn, Histoire de l’insurrection de 1871 en Algérie, 1891, p.110</a>؛ <a href="https://archivesdiplomatiques.diplomatie.gouv.fr/ark:/14366/mrpj4k75c6vx">Archives diplomatiques, 67CPC/10، فهرس مراسلات دمشق</a>. <a href="#ref34" class="back-ref">↩︎</a></li>
+        <li id="fn35"><a href="https://mc.dlib.nyu.edu/files/books/aub_aco000610/aub_aco000610_hi.pdf#page=253">محمد بن الأمير عبد القادر، تحفة الزائر في مآثر الأمير عبد القادر وأخبار الجزائر، الإسكندرية، 1903، ج2، ص246–247.</a> <a href="#ref35" class="back-ref">↩︎</a></li>
+        <li id="fn36"><a href="https://archives.ville-saumur.fr/_depot_amsaumur/_depot_arko/fonds/echo_saumurois/pdf/1883/FRAC049328_ECHSAU_1883_05_29.pdf#page=2">L’Écho saumurois, 29 mai 1883, n°127, p.2, Archives municipales de Saumur.</a> <a href="#ref36" class="back-ref">↩︎</a></li>
       </ol>
     </section>
 
     <section class="refs" id="refs">
       <h2>المراجع المختارة</h2>
       <ul>
-        <li>محمد بن عبد القادر، <em>تحفة الزائر</em>، ج1.</li>
+        <li>محمد بن عبد القادر، <em>تحفة الزائر</em>، ج1 وج2، الإسكندرية، 1903.</li>
         <li><em>حياة عبد القادر</em> (إملاءاته).</li>
         <li>Paul Azan, <em>L’Émir Abd el-Kader, 1808–1883</em>, Paris, 1925.</li>
         <li>يحيى بوعزيز، <em>كفاح الجزائر من خلال الوثائق</em>.</li>
@@ -366,7 +460,16 @@
         <li>Jacques Frémeaux, <em>Abd el-Kader, chef de guerre (1832–1847)</em>.</li>
         <li>Achille Étienne Fillias, <em>L’Espagne et le Maroc en 1860</em>, Paris, Poulet-Malassis et De Broise, 1860.</li>
         <li>BnF — Gallica، Fonds Franc-maçonnerie (محفل «هنري الرابع»).</li>
-        <li>وثائق مراسلة حاكم مليلية (الأرشيف الإسباني/مليلية) — تفاصيل تُستكمل.</li>
+        <li>Achille Fillias, <em>Histoire de la conquête et de la colonisation de l’Algérie (1830–1860)</em>, Paris, Arnauld de Vresse, 1860.</li>
+        <li>A. Cour, <em>L’occupation marocaine de Tlemcen</em>, Revue africaine, 1908, pp.46–48.</li>
+        <li>Georges Yver, <em>Abd El Kader et le Maroc en 1838</em>, Revue africaine, 1919, pp.93–111.</li>
+        <li>Amira K. Bennison، دراسة 1996 وكتاب <em>Jihad and its Interpretations in Pre-Colonial Morocco</em>، 2002.</li>
+        <li>Jacques Caillé, <em>Au lendemain de la bataille d’Isly. Correspondance inédite</em>, Hespéris, 1948.</li>
+        <li>إسماعيل حامت، <em>الحكومة المغربية واحتلال الجزائر</em>، إعداد وتقديم علي تابليت، 2011، الوثيقة 29.</li>
+        <li>Míkel de Epalza، مراسلات عبد القادر مع إسبانيا، 1982، ص231–239؛ AHN Estado legajo 5802.</li>
+        <li>Raphaël Danziger، الاتصالات مع بريطانيا والولايات المتحدة، 1974، ص45–63.</li>
+        <li>Louis Rinn, <em>Histoire de l’insurrection de 1871 en Algérie</em>, 1891, p.110.</li>
+        <li>L’Écho saumurois، 29 مايو 1883، ص2.</li>
       </ul>
     </section>
   </div>

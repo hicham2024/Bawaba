@@ -122,6 +122,15 @@
     .fig-grid{align-items:stretch}
     .fig-grid .doc-figure img{width:100%;height:clamp(240px,34vw,440px); max-height:none;object-fit:contain}
     @media(max-width:680px){.fig-grid .doc-figure img{height:auto;max-height:520px}}
+    /* Reference previews use the existing bibliography as their single source. */
+    .reference-preview{position:fixed;z-index:1000;width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain;padding:14px 17px;border:1px solid var(--gold);border-radius:10px;background:var(--ivory);color:var(--ink);box-shadow:0 12px 32px rgba(8,44,40,.25);font-size:15px;line-height:1.75;text-align:start;overflow-wrap:anywhere}
+    .reference-preview[hidden],.reference-preview-actions[hidden]{display:none}
+    .reference-preview-heading{display:block;color:var(--green-900);font-size:14px;font-weight:800;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+    .reference-preview-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+    .reference-preview-actions a,.reference-preview-actions button{font:inherit;font-weight:700;color:var(--green-900);padding:6px 9px;border-radius:6px}
+    .reference-preview-actions button{background:var(--paper);border:1px solid var(--border);cursor:pointer}
+    a[href^="#fn"]:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+    @media print{.reference-preview{display:none!important}}
   </style>
 </head>
 <body>
@@ -655,6 +664,7 @@
       updateActive();
     })();
   </script>
+<script src="/assets/cadderdz-reference-preview.js" defer></script>
 <script src="/assets/bawaba-reader.js" defer></script>
 </body>
 </html>

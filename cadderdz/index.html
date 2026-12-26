@@ -149,17 +149,24 @@
         .hero-inner{grid-template-columns:minmax(0,1fr)}
       }
     }
+ 
+@media screen{
+html{scroll-padding-top:90px}
+.hero-inner{min-height:650px}
+header.title{padding-bottom:70px}
+.research-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:28px;max-width:1480px;margin:auto;padding:30px 24px;direction:rtl;align-items:start}
+.research-sidebar{grid-column:2;grid-row:1;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto;background:var(--green-950);color:white;border:1px solid var(--gold);border-radius:12px}
+.research-sidebar summary{padding:14px 18px;font-weight:bold;color:var(--gold-soft);cursor:pointer}
+.research-nav{display:flex;flex-direction:column}
+.research-nav a{padding:9px 16px;text-decoration:none;border-top:1px solid rgba(255,255,255,.12);font-size:14px}
+.research-nav a:hover,.research-nav a.active{background:var(--green-800);color:var(--gold-soft)}
+.research-layout>.page{grid-column:1;grid-row:1;width:100%;min-width:0;padding-top:0}
+@media(max-width:900px){.research-layout{display:flex;flex-direction:column;padding:16px;gap:16px}.research-sidebar{position:static;width:100%;max-height:320px}.research-layout>.page{width:100%}.hero-inner{min-height:580px}}
+}
 </style>
 </head>
 <body>
-  <header class="topbar print-hide">
-    <div class="topbar-inner">
-      <a class="brand" href="#page-top">بوابة البحوث التاريخية</a>
-      <nav class="topnav" aria-label="التنقل الرئيسي">
-        <a href="#intro" class="active">المدخل</a><a href="#baya-tlemcen-1830">1830: بيعة تلمسان</a><a href="#khalifa">خليفة السلطان</a><a href="#sec-1">1834: دي ميشيل</a><a href="#british-contacts-1835">1835: بريطانيا</a><a href="#cour-tlemcen-1836">1836: نهاية الوجود المغربي</a><a href="#tafna-1837">1837: التافنة</a><a href="#aid-1838">1838: السلاح</a><a href="#churchill-britain-ottoman-1843">1843: بريطانيا والعثمانيون</a><a href="#isly-letter">1844: إيسلي</a><a href="#sec-8">مشروع إزاحة السلطان</a><a href="#royal-letter">1846–1847: القطيعة</a><a href="#spanish-queen-1847">1847: إسبانيا</a><a href="#sec-6">1847: الاستسلام</a><a href="#churchill-oath-1848">1848: القسم</a><a href="#sec-4">1848–1852: أمبواز</a><a href="#churchill-napoleon-1852">1852: قسم الولاء</a><a href="#sec-3">المعاش</a><a href="#sec-5">1855: الولاء</a><a href="#sec-7">1864: الماسونية</a><a href="#loyalty-1870">1870–1871: فرنسا</a><a href="#death">1883: الوفاة</a><a href="#footnotes">المصادر</a>
-      </nav>
-    </div>
-  </header>
+  
   <section class="hero" id="page-top">
     <div class="hero-inner">
       <header class="title">
@@ -171,12 +178,12 @@
         <div class="toolbar print-hide"><button class="btn" onclick="window.print()">طباعة الدراسة</button></div>
       </header>
     </div>
-    <nav class="hero-nav print-hide" aria-label="فهرس الدراسة">
-      <a href="#intro" class="active">المدخل</a><a href="#baya-tlemcen-1830">1830: بيعة تلمسان</a><a href="#khalifa">خليفة السلطان</a><a href="#sec-1">1834: دي ميشيل</a><a href="#british-contacts-1835">1835: بريطانيا</a><a href="#cour-tlemcen-1836">1836: نهاية الوجود المغربي</a><a href="#tafna-1837">1837: التافنة</a><a href="#aid-1838">1838: السلاح</a><a href="#churchill-britain-ottoman-1843">1843: بريطانيا والعثمانيون</a><a href="#isly-letter">1844: إيسلي</a><a href="#sec-8">مشروع إزاحة السلطان</a><a href="#royal-letter">1846–1847: القطيعة</a><a href="#spanish-queen-1847">1847: إسبانيا</a><a href="#sec-6">1847: الاستسلام</a><a href="#churchill-oath-1848">1848: القسم</a><a href="#sec-4">1848–1852: أمبواز</a><a href="#churchill-napoleon-1852">1852: قسم الولاء</a><a href="#sec-3">المعاش</a><a href="#sec-5">1855: الولاء</a><a href="#sec-7">1864: الماسونية</a><a href="#loyalty-1870">1870–1871: فرنسا</a><a href="#death">1883: الوفاة</a><a href="#footnotes">المصادر</a>
-    </nav>
+    
   </section>
   <main class="article-shell">
-  <div class="page">
+  <div class="research-layout"><aside class="research-sidebar print-hide"><details open><summary>فهرس الدراسة</summary><nav class="research-nav" aria-label="فهرس الدراسة">
+      <a href="#intro" class="active">المدخل</a><a href="#baya-tlemcen-1830">1830: بيعة تلمسان</a><a href="#khalifa">خليفة السلطان</a><a href="#sec-1">1834: دي ميشيل</a><a href="#british-contacts-1835">1835: بريطانيا</a><a href="#cour-tlemcen-1836">1836: نهاية الوجود المغربي</a><a href="#tafna-1837">1837: التافنة</a><a href="#aid-1838">1838: السلاح</a><a href="#churchill-britain-ottoman-1843">1843: بريطانيا والعثمانيون</a><a href="#isly-letter">1844: إيسلي</a><a href="#sec-8">مشروع إزاحة السلطان</a><a href="#royal-letter">1846–1847: القطيعة</a><a href="#spanish-queen-1847">1847: إسبانيا</a><a href="#sec-6">1847: الاستسلام</a><a href="#churchill-oath-1848">1848: القسم</a><a href="#sec-4">1848–1852: أمبواز</a><a href="#churchill-napoleon-1852">1852: قسم الولاء</a><a href="#sec-3">المعاش</a><a href="#sec-5">1855: الولاء</a><a href="#sec-7">1864: الماسونية</a><a href="#loyalty-1870">1870–1871: فرنسا</a><a href="#death">1883: الوفاة</a><a href="#footnotes">المصادر</a>
+    </nav></details></aside><div class="page">
 
     <section id="intro">
       <p><strong>كيف تحوّل عبد القادر من مقاوم لفرنسا إلى مستفيد من سلاحها ومعاشاتها وأوسمتها؟ وكيف أصبح السلطان المغربي الذي آواه وسانده هدفاً لمشروع الإطاحة بحكمه، بحسب إحدى الروايات التاريخية؟</strong></p>
@@ -651,8 +658,7 @@
         <li>L’Écho saumurois، 29 مايو 1883، ص2.</li>
       </ul>
     </section>
-  </div>
-  </main>
+  </div></div></main>
   <footer class="footer">
     <div><strong>إعداد:</strong> ولد صنهاجة</div>
     <div><strong>موضوع الدراسة:</strong> عبد القادر بين السردية الرسمية والوثيقة التاريخية.</div>

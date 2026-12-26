@@ -163,7 +163,7 @@ header.title{padding-bottom:70px}
 .research-layout>.page{grid-column:1;grid-row:1;width:100%;min-width:0;padding-top:0}
 @media(max-width:900px){.research-layout{display:flex;flex-direction:column;padding:16px;gap:16px}.research-sidebar{position:static;width:100%;max-height:320px}.research-layout>.page{width:100%}.hero-inner{min-height:580px}}
 }
-#quick-summary .summary-lead{color:var(--muted);font-size:17px} .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}.summary-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--paper);text-decoration:none;line-height:1.75;transition:background .2s,border-color .2s}.summary-card:hover,.summary-card:focus-visible{background:#f1e6d3;border-color:var(--gold)}.summary-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.summary-meta time{color:var(--green-900);font-weight:bold;direction:ltr}.summary-card strong{color:var(--green-900);font-size:19px}.summary-card small{margin-top:auto;color:var(--burgundy);font-weight:bold}.summary-card>span:not(.summary-meta){font-size:15px}@media print{.summary-card{break-inside:avoid}}@media screen{.research-layout{display:block;max-width:1180px}.research-layout>.page{width:100%;max-width:1120px;margin:auto}}@media screen{.doc-figure{width:min(100%,1000px)}.doc-figure img,.fig-grid .doc-figure img{width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;image-rendering:auto}.fig-grid{align-items:start}.doc-figure a:has(img){display:block;cursor:zoom-in}.doc-figure a:has(img):hover img{outline:2px solid var(--gold)}.doc-figure figcaption{overflow-wrap:anywhere}} </style>
+#quick-summary .summary-lead{color:var(--muted);font-size:17px} .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}.summary-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--paper);text-decoration:none;line-height:1.75;transition:background .2s,border-color .2s}.summary-card:hover,.summary-card:focus-visible{background:#f1e6d3;border-color:var(--gold)}.summary-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.summary-meta time{color:var(--green-900);font-weight:bold;direction:ltr}.summary-card strong{color:var(--green-900);font-size:19px}.summary-card small{margin-top:auto;color:var(--burgundy);font-weight:bold}.summary-card>span:not(.summary-meta){font-size:15px}@media print{.summary-card{break-inside:avoid}}@media screen{.research-layout{display:block;max-width:1180px}.research-layout>.page{width:100%;max-width:1120px;margin:auto}}@media screen{.doc-figure{width:min(100%,1000px)}.doc-figure img,.fig-grid .doc-figure img{width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;image-rendering:auto}.fig-grid{align-items:start}.doc-figure a:has(img){display:block;cursor:zoom-in}.doc-figure a:has(img):hover img{outline:2px solid var(--gold)}.doc-figure figcaption{overflow-wrap:anywhere}} #archive-image-viewer{max-width:96vw;max-height:96vh;width:max-content;padding:42px 12px 12px;background:#fff;border:0;border-radius:8px;overflow:auto}#archive-image-viewer::backdrop{background:rgba(0,0,0,.85)}#archive-image-viewer img{display:block;width:auto;height:auto;max-width:none;max-height:none}#archive-image-viewer button{position:sticky;top:0;float:right;margin-top:-36px;font-size:26px;cursor:pointer;background:#fff;border:1px solid #777;border-radius:5px}</style>
 </head>
 <body>
   
@@ -689,5 +689,13 @@ header.title{padding-bottom:70px}
   </script>
 <script src="/assets/cadderdz-reference-preview.js" defer></script>
 <script src="/assets/bawaba-reader.js" defer></script>
-</body>
+<script>
+document.addEventListener('click',function(e){
+ const img=e.target.closest('.doc-figure img');if(!img)return;
+ e.preventDefault();e.stopPropagation();
+ let d=document.getElementById('archive-image-viewer');
+ if(!d){d=document.createElement('dialog');d.id='archive-image-viewer';d.innerHTML='<button type="button" aria-label="إغلاق">×</button><img alt="">';document.body.appendChild(d);d.querySelector('button').onclick=()=>d.close();d.addEventListener('click',ev=>{if(ev.target===d)d.close()});}
+ const full=d.querySelector('img');full.src=img.currentSrc||img.src;full.alt=img.alt;d.showModal();
+},true);
+</script></body>
 </html>

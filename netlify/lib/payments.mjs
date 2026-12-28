@@ -3,7 +3,7 @@ export const PRODUCTS = {
   'almoravides-research': { price:'9.99', currency:'EUR', manualDelivery:true, title:'المرابطون — من الصحراء المغربية إلى بناء إمبراطورية' },
   ...Object.fromEntries(['idrissides','almoravides','almohades','marinides'].map(id => [id,{price:'4.99',currency:'EUR',manualDelivery:false,title:`${id} — livre jeunesse`}]))
 };
-export const validEdition = (book,lang) => Object.hasOwn(PRODUCTS,book) && ['ar','fr','en','es','nl','it'].includes(lang) && (book !== 'almoravides-research' || lang === 'ar');
+export const validEdition = (book,lang) => typeof book==='string' && typeof lang==='string' && Object.hasOwn(PRODUCTS,book) && ['ar','fr','en','es','nl','it'].includes(lang) && (book !== 'almoravides-research' || lang === 'ar');
 export async function accessToken() {
   const sandbox=process.env.PAYPAL_ENV==='sandbox';
   if(!sandbox && process.env.PAYPAL_ENV!=='live') throw new Error('PayPal is not enabled');
@@ -43,7 +43,7 @@ export async function notifyPaidOrder(order, store=getStore) {
     return 'sent';
   } catch(error) {
     await outbox.setJSON(key,{...entry,status:'pending',lastError:String(error.message).slice(0,200)});
-    console.error('Payment notification pending',order.orderReference);
+    console.error('Payment notification pending');
     return 'pending';
   }
 }
@@ -70,7 +70,8 @@ export async function issuePayment(orderID,data,store=getStore) {
     const token=createHmac('sha256',process.env.PAYPAL_CLIENT_SECRET||process.env.PAYPAL_SANDBOX_CLIENT_SECRET).update(`ebook:${orderID}:${order.captureID}`).digest('hex');
     const expiresAt=order.paidAt+7*24*60*60*1000;
     const entitlements=store('ebook-entitlements',{consistency:'strong'});
-    if(!await entitlements.get(token,{type:'json'})) await entitlements.setJSON(token,{book:order.book,lang:order.lang,orderID,captureID:order.captureID,expiresAt,downloads:0,maxDownloads:5});
+    // A second poll must never reset a previously consumed download count.
+    await entitlements.setJSON(token,{book:order.book,lang:order.lang,orderID,captureID:order.captureID,expiresAt,downloads:0,maxDownloads:5},{onlyIfNew:true});
     result={...result,downloadUrl:`/api/download?token=${token}`,readerUrl:`/api/download?token=${token}&mode=inline`,expiresAt};
   }
   // Save delivery before sending email so retries never recreate an entitlement.
@@ -79,10 +80,10 @@ export async function issuePayment(orderID,data,store=getStore) {
   await resultStore.setJSON(orderID,result);
   return customerResult(result);
 }
-export async function resolvePayment(orderID,captureApproved=false) {
-  const existing=await getStore('paypal-entitlements',{consistency:'strong'}).get(orderID,{type:'json'});
-  if(existing) return issuePayment(orderID,null);
-  const {api,token}=await accessToken();
+export async function resolvePayment(orderID,captureApproved=false,{store=getStore,tokenProvider=accessToken}={}) {
+  const existing=await store('paypal-entitlements',{consistency:'strong'}).get(orderID,{type:'json'});
+  if(existing) return issuePayment(orderID,null,store);
+  const {api,token}=await tokenProvider();
   const headers={Authorization:`Bearer ${token}`,'Content-Type':'application/json'};
   const url=`${api}/v2/checkout/orders/${encodeURIComponent(orderID)}`;
   let r=await fetch(url,{headers}),data=await r.json();
@@ -95,5 +96,5 @@ export async function resolvePayment(orderID,captureApproved=false) {
       if(!r.ok||data.status!=='COMPLETED') throw new Error('Payment capture failed');
     }
   }
-  return data.status==='COMPLETED'?issuePayment(orderID,data):{status:data.status};
+  return data.status==='COMPLETED'?issuePayment(orderID,data,store):{status:data.status};
 }

@@ -80,3 +80,17 @@ Tests : `node --test tests/payments.test.mjs`, `npm run build`,
 et inclut la page d’achat recherche, les trois versions Ceuta–Melilla et la
 navigation des articles. Les publications `/mourabitoun/` et `/lalamaghnia/`
 sont des proxys vers des sites distincts : leur code n’est pas dans ce dépôt.
+
+### Vérification des liens et du rendu
+
+Après `npm run build`, lancer `python3 scripts/check-public-links.py` (Python 3.11+).
+Le contrôle parcourt les pages HTML publiées, résout les fichiers et ancres internes,
+valide les liens livres générés par JavaScript et compare les sept images originales
+liées par le dossier Abdelkader à leurs fichiers sources. Les liens externes et
+les routes Netlify proxifiées/API sont recensés mais leurs services ne sont pas
+interrogés par ce contrôle. La page `public/404.html`, copiée à la racine du build,
+est utilisée automatiquement par Netlify pour une URL statique inexistante.
+
+Les limites du formulaire de contact (nom 120, e-mail 254, message 4 000 caractères)
+et la validation du texte sont des contrôles côté navigateur. Elles complètent
+le champ anti-robot Netlify, mais ne remplacent pas une validation serveur.

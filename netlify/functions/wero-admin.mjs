@@ -1,11 +1,12 @@
 import { getStore } from '@netlify/blobs';
 import { authorizedAdmin, withAdminSecurity } from '../lib/admin-security.mjs';
+import {boundedJson,requireSameOrigin,recordIDValid,requestFailure} from '../lib/request-security.mjs';
 
 function authorized(req){return authorizedAdmin(req,process.env.WERO_ADMIN_KEY||'');}
 
 const handler = async (req)=>{
   if(!authorized(req)) return new Response('Forbidden',{status:403});
-  const requests=getStore('wero-requests');
+  const requests=getStore('wero-requests',{consistency:'strong'});
   try{
     if(req.method==='GET'){
       const ids=(await requests.get('index',{type:'json'}))||[];
@@ -17,8 +18,8 @@ const handler = async (req)=>{
       return Response.json({items});
     }
     if(req.method==='POST'){
-      const {id,action}=await req.json();
-      if(!id||!['approve','reject'].includes(action)) return Response.json({error:'Requête invalide'},{status:400});
+      requireSameOrigin(req);const {id,action}=await boundedJson(req);
+      if(!recordIDValid(id)||!['approve','reject'].includes(action)) return Response.json({error:'Requête invalide'},{status:400});
       const item=await requests.get(`request:${id}`,{type:'json'});
       if(!item) return Response.json({error:'Demande introuvable'},{status:404});
       if(action==='reject'){
@@ -38,7 +39,7 @@ const handler = async (req)=>{
       return Response.json({ok:true,item:updated});
     }
     return new Response('Method not allowed',{status:405});
-  }catch(e){return Response.json({error:'Erreur serveur'},{status:500});}
+  }catch(error){return requestFailure(error,'Erreur serveur',500)}
 };
 
 export default withAdminSecurity(handler);

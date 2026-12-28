@@ -135,3 +135,16 @@ for(const lang of ['ar','fr','en','es']){
  assert.match(article,/<nav[^>]*class="article-languages"/);
 }
 console.log('Ojaq language navigation, document images and 18 references verified.');
+
+// Netlify automatically uses a root 404.html for an unresolved static route.
+const errorPage=await readFile(new URL('404.html',root),'utf8');
+assert.match(errorPage,/name="robots" content="noindex, follow"/);
+for(const lang of ['ar','fr','en','es'])assert.ok(errorPage.includes(`lang="${lang}"`),`Missing 404 language: ${lang}`);
+assert.ok(!urls.some(url=>url.includes('/404.html')),'404 must stay out of sitemap');
+const dossier=await readFile(new URL('cadderdz/index.html',root),'utf8');
+for(const name of ['fillias-tangier-britain.png','abd-surrender-scene.jpg','surrender-letter.jpg','amboise-castle.jpg','abd-napoleon-meeting.jpg','gallica-henri-iv.jpg','abdelkader-serment-saint-cloud-1852.webp']){
+ assert.ok(dossier.includes(`href="images/${name}"`),`Evidence link missing: ${name}`);
+ const original=await readFile(new URL('../cadderdz/images/'+name,import.meta.url));
+ assert.deepEqual(await readFile(new URL('cadderdz/images/'+name,root)),original,`Full-size evidence altered: ${name}`);
+}
+console.log('Custom 404 and seven unaltered full-size evidence links verified.');

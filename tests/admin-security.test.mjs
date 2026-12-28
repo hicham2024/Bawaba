@@ -24,6 +24,24 @@ test('upload rejects URL credential and accepts header before checking invalid b
  const header=await upload(make('/api/upload-book?key=invalid','POST',{'x-admin-key':key}));assert.equal(header.status,400);
  delete process.env.EBOOK_UPLOAD_SECRET;
 });
+test('book uploads fail closed without dedicated key and reject distinct payment keys',async()=>{
+ const paymentKey='fake-payment-admin-only';process.env.WERO_ADMIN_KEY=paymentKey;
+ delete process.env.EBOOK_UPLOAD_SECRET;
+ const {default:missing}=await import('../netlify/functions/upload-book.mjs?missing-dedicated-key');
+ assert.equal((await missing(make('/api/upload-book?key=invalid','POST',{'x-admin-key':paymentKey}))).status,403);
+ process.env.EBOOK_UPLOAD_SECRET=key;
+ const {default:configured}=await import('../netlify/functions/upload-book.mjs?dedicated-key');
+ assert.equal((await configured(make('/api/upload-book?key=invalid','POST',{'x-admin-key':paymentKey}))).status,403);
+ assert.equal((await configured(make('/api/upload-book?key=invalid','POST',{'x-admin-key':key}))).status,400);
+ delete process.env.EBOOK_UPLOAD_SECRET;delete process.env.WERO_ADMIN_KEY;
+});
+test('bank administration rejects a Wero-only credential before touching private data',async()=>{
+ process.env.WERO_ADMIN_KEY=key;delete process.env.BANK_TRANSFER_ADMIN_KEY;
+ const {default:handler}=await import('../netlify/functions/bank-transfer-admin.mjs?without-dedicated-key');
+ const res=await handler(make('/api/bank-transfer-admin','GET',{'x-admin-key':key}));
+ assert.equal(res.status,403);
+ delete process.env.WERO_ADMIN_KEY;
+});
 test('bank and Wero reject URL-only admin key before touching private data',async()=>{
  process.env.WERO_ADMIN_KEY=key;process.env.BANK_TRANSFER_ADMIN_KEY=key;
  for(const path of ['wero-admin','bank-transfer-admin']){

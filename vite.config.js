@@ -50,15 +50,9 @@ const copyStaticDocuments = {
 
     // Homepage cards reference these stable nested URLs from runtime data.
     // Copy them explicitly because Vite cannot discover URLs inside JS strings.
-    await mkdir("dist/client/cadderdz/images", { recursive: true });
-    await cp(
-      "cadderdz/images/hero-cadderdz-v2.jpg",
-      "dist/client/cadderdz/images/hero-cadderdz-v2.jpg"
-    );
-    await cp(
-      "cadderdz/images/abdelkader-serment-saint-cloud-1852.webp",
-      "dist/client/cadderdz/images/abdelkader-serment-saint-cloud-1852.webp"
-    );
+    // Keep originals for links opening full-size evidence. Vite rewrites image
+    // sources to hashed assets but not anchor hrefs, so both URLs must work.
+    await cp("cadderdz/images", "dist/client/cadderdz/images", { recursive: true });
 
     await mkdir("dist/client/degaulle/images", { recursive: true });
     await cp(

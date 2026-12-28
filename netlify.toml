@@ -35,8 +35,10 @@
 [[headers]]
   for = "/acheter-recherche.html"
   [headers.values]
-    Cache-Control = "no-store"
+    Cache-Control = "private, no-store"
     X-Robots-Tag = "noindex, nofollow, noarchive"
+    Referrer-Policy = "same-origin"
+    X-Frame-Options = "DENY"
 
 # Preserve every historical URL while consolidating Google indexing on bawaba.eu.
 [[redirects]]
@@ -97,6 +99,7 @@
     Cache-Control = "private, no-store"
     Referrer-Policy = "no-referrer"
     X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 
 [[headers]]
   for = "/admin-wero.html"
@@ -105,6 +108,7 @@
     Cache-Control = "private, no-store"
     Referrer-Policy = "no-referrer"
     X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 
 [[headers]]
   for = "/admin-bank-transfer.html"
@@ -113,11 +117,15 @@
     Cache-Control = "private, no-store"
     Referrer-Policy = "no-referrer"
     X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
 
 [[headers]]
   for = "/acheter.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "private, no-store"
+    Referrer-Policy = "same-origin"
+    X-Frame-Options = "DENY"
 
 [[headers]]
   for = "/merci.html"

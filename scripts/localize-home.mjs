@@ -49,8 +49,15 @@ export function localizeHome(source,lang){
   return card.replace('href="'+p+'"','href="'+dest+'"').replace(/aria-label="[^"]*"/,'aria-label="'+escape(title+(dest===p?' ('+arabic+')':''))+'"').replace(/<h3>[\s\S]*?<\/h3>/,'<h3>'+escape(title)+'</h3>').replace(/<p>[\s\S]*?<\/p>/,'<p>'+escape(summaries[p][idx])+'</p>');
  });
  // Translate the already populated fallback before JavaScript is available.
- const rawSlides=source.match(/const featuredSlides=\[[\s\S]*?\n\s*\];/)?.[0];
- const staticSlides=[...(rawSlides||'').matchAll(/\{tag:'[^']*',title:'[^']*',description:'[^']*',date:'[^']*',meta:'[^']*',image:'[^']*',url:'[^']*'\}/g)].map(([entry])=>Object.fromEntries([...entry.matchAll(/(\w+):'([^']*)'/g)].map(m=>[m[1],m[2]])));
+ // The runtime carousel is derived from the catalogue. Derive the static
+ // fallback from those very same cards, instead of an obsolete literal array.
+ const staticSlides=[...source.matchAll(/<article class="result-card"[\s\S]*?<\/article>/g)].map(([card])=>{
+  const url=card.match(/<a\b[^>]*href="([^"]+)"/)?.[1];
+  const image=card.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
+  const meta=[...(card.match(/<div class="result-meta">[\s\S]*?<\/div>/)?.[0]||'').matchAll(/<span>([^<]*)<\/span>/g)].map(m=>m[1]);
+  if(!url||!image||!meta.length)throw Error('Missing carousel fields: '+url);
+  return {url,image,tag:meta[0],date:meta[1]||'',meta:meta[0]};
+ });
  if(!staticSlides.length)throw Error('Missing carousel fallback data');
  const translatedSlide=fields=>({...fields,tag:trans(fields.tag),title:titles[lang][fields.url],description:summaries[fields.url][idx],date:trans(fields.date),meta:trans(fields.meta),url:articleURL(fields.url,lang)});
  const first=translatedSlide(staticSlides[0]),prev=translatedSlide(staticSlides.at(-1)),next=translatedSlide(staticSlides[1]);
@@ -66,12 +73,7 @@ export function localizeHome(source,lang){
   html=html.replace(pattern,tag=>tag.replace(/\balt="[^"]*"/,'alt="'+escape(slide.title)+'"'));
  }
  html=html.replace(/(<a\b[^>]*id="carouselLink"[^>]*href=")[^"]*"/,(_,start)=>start+escape(first.url)+'"');
- // Carousel entries use the same URL-keyed translations; preserve ordering and image assets.
- html=html.replace(/const featuredSlides=\[[\s\S]*?\n\s*\];/,block=>block.replace(/\{tag:'[^']*',title:'[^']*',description:'[^']*',date:'[^']*',meta:'[^']*',image:'[^']*',url:'[^']*'\}/g,entry=>{
-  const fields=Object.fromEntries([...entry.matchAll(/(\w+):'([^']*)'/g)].map(m=>[m[1],m[2]])),p=fields.url;
-  if(!titles[lang][p])throw Error('Missing featured translation '+p);
-  return JSON.stringify({...fields,tag:trans(fields.tag),title:titles[lang][p],description:summaries[p][idx],date:trans(fields.date),meta:trans(fields.meta),url:articleURL(p,lang)});
- }));
+ // The browser reads the already translated catalogue, including its URLs.
  html=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>|<[^>]+>|[^<]+/gi,chunk=>{
   if(/^<(script|style)\b/i.test(chunk))return chunk;
   if(chunk.startsWith('<'))return chunk.replace(/\b(aria-label|title|placeholder|alt)="([^"]*)"/g,(m,k,v)=>trans(v)===v?m:k+'="'+escape(trans(v))+'"');

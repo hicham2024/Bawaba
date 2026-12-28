@@ -1,4 +1,5 @@
 import { getStore } from '@netlify/blobs';
+import {json,plain} from '../lib/request-security.mjs';
 
 const expected = [
   'idrissides/ar.pdf','idrissides/fr.pdf','idrissides/en.pdf','idrissides/es.pdf','idrissides/nl.pdf','idrissides/it.pdf',
@@ -8,12 +9,13 @@ const expected = [
   'almoravides-research/ar.pdf'
 ];
 
-export default async () => {
+export default async req => {
+  if(req.method!=='GET')return plain('Method not allowed',405,{Allow:'GET'});
   try {
     const store = getStore('ebooks-private');
     const { blobs } = await store.list();
     const present = new Set(blobs.map(b => b.key));
     const status = expected.map(key => ({ key, present: present.has(key) }));
-    return Response.json({expected:expected.length,present:status.filter(x=>x.present).length,missing:status.filter(x=>!x.present).map(x=>x.key),status},{headers:{'Cache-Control':'no-store'}});
-  } catch (e) {return Response.json({ error: e.message }, { status: 500, headers: { 'Cache-Control': 'no-store' } });}
+    return json({expected:expected.length,present:status.filter(x=>x.present).length,missing:status.filter(x=>!x.present).map(x=>x.key),status});
+  } catch {return json({error:'Service temporarily unavailable'},503)}
 };

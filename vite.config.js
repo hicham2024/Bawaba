@@ -55,6 +55,10 @@ const copyStaticDocuments = {
       "cadderdz/images/hero-cadderdz-v2.jpg",
       "dist/client/cadderdz/images/hero-cadderdz-v2.jpg"
     );
+    await cp(
+      "cadderdz/images/abdelkader-serment-saint-cloud-1852.webp",
+      "dist/client/cadderdz/images/abdelkader-serment-saint-cloud-1852.webp"
+    );
 
     await mkdir("dist/client/degaulle/images", { recursive: true });
     await cp(

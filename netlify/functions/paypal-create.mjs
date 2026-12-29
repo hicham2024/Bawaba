@@ -18,7 +18,7 @@ export function createHandler({store=getStore,tokenProvider=accessToken,env=proc
       const origin=new URL(req.url).origin;
       const configured=env.URL?new URL(env.URL).origin:origin;
       const base=configured===origin?configured:origin;
-      const checkout=book==='almoravides-research'?'acheter-recherche.html':'acheter.html';
+      const checkout=product.manualDelivery?'acheter-recherche.html':'acheter.html';
       const checkoutUrl=`${base}/${checkout}?book=${encodeURIComponent(book)}&lang=${encodeURIComponent(lang)}`;
       const requestID=crypto.randomUUID();
       const r=await fetch(`${api}/v2/checkout/orders`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json','PayPal-Request-Id':requestID},body:JSON.stringify({intent:'CAPTURE',purchase_units:[{custom_id:`${book}:${lang}`,invoice_id:`BAW-${clock()}-${requestID.slice(0,8)}`,description:`Bawaba - ${product.title} (${lang})`,amount:{currency_code:product.currency,value:product.price}}],application_context:{shipping_preference:'NO_SHIPPING',return_url:`${checkoutUrl}&payment=approved`,cancel_url:`${checkoutUrl}&payment=cancelled`,user_action:'PAY_NOW'}})});

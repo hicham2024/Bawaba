@@ -1,9 +1,10 @@
 import { getStore } from '@netlify/blobs';
 export const PRODUCTS = {
+  'zellige-research': { price:'7.99', currency:'EUR', manualDelivery:true, title:'الزليج المغربي — الأدلة التاريخية والنصية والمادية' },
   'almoravides-research': { price:'9.99', currency:'EUR', manualDelivery:true, title:'المرابطون — من الصحراء المغربية إلى بناء إمبراطورية' },
   ...Object.fromEntries(['idrissides','almoravides','almohades','marinides'].map(id => [id,{price:'4.99',currency:'EUR',manualDelivery:false,title:`${id} — livre jeunesse`}]))
 };
-export const validEdition = (book,lang) => typeof book==='string' && typeof lang==='string' && Object.hasOwn(PRODUCTS,book) && ['ar','fr','en','es','nl','it'].includes(lang) && (book !== 'almoravides-research' || lang === 'ar');
+export const validEdition = (book,lang) => typeof book==='string' && typeof lang==='string' && Object.hasOwn(PRODUCTS,book) && ['ar','fr','en','es','nl','it'].includes(lang) && (!PRODUCTS[book].manualDelivery || lang === 'ar');
 export async function accessToken() {
   const sandbox=process.env.PAYPAL_ENV==='sandbox';
   if(!sandbox && process.env.PAYPAL_ENV!=='live') throw new Error('PayPal is not enabled');

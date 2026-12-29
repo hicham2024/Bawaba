@@ -22,7 +22,7 @@ function html(body,status=200,extra={}) {
 function shell(title,content){
   return `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | بوابة التكوين</title><style>
   *{box-sizing:border-box}body{margin:0;background:#f7f1e6;color:#17251f;font:16px/1.85 Tahoma,Arial,sans-serif}header{background:#0b3b2e;padding:22px max(24px,calc((100vw - 1060px)/2));color:#fff;border-bottom:3px solid #dba936;display:flex;align-items:center;justify-content:space-between;gap:12px}header a{color:inherit;text-decoration:none;font-weight:bold}main{max-width:670px;margin:6vh auto;padding:24px}article{border:1px solid #ded2bf;background:#fffdf8;padding:clamp(20px,5vw,36px);border-radius:16px;box-shadow:0 12px 32px #17251f12}h1{color:#0b3b2e;font-size:clamp(24px,4vw,36px);line-height:1.55;margin:.2em 0}label{display:block;font-weight:bold;margin:20px 0 7px}input{display:block;width:100%;padding:13px;border:1px solid #aaa;border-radius:8px;font:inherit;background:#fff;color:#17251f}button{background:#0b3b2e;color:white;font:inherit;font-weight:bold;border:0;border-radius:9px;padding:13px 20px;width:100%;margin-top:20px;cursor:pointer}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #dba936;outline-offset:3px}.stats{display:flex;flex-wrap:wrap;gap:10px 24px;color:#0b3b2e;font-weight:bold;border-block:1px solid #ded2bf;padding:12px 0;margin:20px 0}.notice{padding:10px 14px;border:1px solid #c96642;border-radius:8px;background:#fff4ed;color:#6b2613}.muted{color:#52645b}footer{text-align:center;color:#52645b;padding:15px}</style>
-  <body><header><a href="/">بوابة</a><a href="/">العودة إلى الرئيسية</a></header><main><article>${content}</article><footer>بوابة التكوين في الذكاء الاصطناعي · <a href="/confidentialite/#ar">الخصوصية</a></footer></main></body></html>`;
+  <body><header><a href="/">بوابة</a><a href="/">العودة إلى الرئيسية</a></header><main><article>${content}</article><footer>بوابة التكوين في الذكاء الاصطناعي · <a href="/formation-ai/?lang=ar&amp;view=privacy">الخصوصية</a></footer></main></body></html>`;
 }
 function login(message="", status=200){
   return html(shell("التكوين الشامل في الذكاء الاصطناعي 2027",`<h1>التكوين الشامل في الذكاء الاصطناعي 2027</h1><p class="muted">من الصفر إلى إدارة وتطوير وكلاء الذكاء الاصطناعي.</p><div class="stats"><span>10 مراحل</span><span>150 درساً وتمريناً</span><span>10 مشاريع</span></div>${message?`<p class="notice" role="alert">${esc(message)}</p>`:""}<form method="post" action="${ROOT}"><label for="password">كلمة مرور التكوين</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required><button type="submit">دخول إلى الدروس</button></form><p class="muted">اطلب كلمة المرور من إدارة البوابة.</p>`),status);
@@ -92,6 +92,7 @@ export function createLegacyHandler({env=process.env,clock=()=>Date.now(),store=
     const isAdmin=path==="/formation-ai/admin";
     if(path!=="/formation-ai" && !isAdmin)return html("Not found",404);
     if(req.method!=="GET"&&req.method!=="POST")return html("Method not allowed",405,{Allow:"GET, POST"});
+    if(!isAdmin&&req.method==="GET"&&new URL(req.url).searchParams.get("view")==="privacy")return privacyInfo(locale(new URL(req.url).searchParams.get("lang")));
     try {
       if(isAdmin){
         const adminHash=env.FORMATION_AI_ADMIN_HASH||"";
@@ -179,7 +180,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:15px}
 `;
 function page(lang,title,body,{student=false,view="",m=0,status=200,extra={}}={}){
   const t=I18N[lang];
-  return html('<!doctype html><html lang="'+lang+'" dir="'+(lang==="ar"?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' · Bawaba Academy</title><style>'+ACADEMY_CSS+'</style></head><body><header class="top"><a class="brand" href="'+esc(url(lang))+'">BAWABA <span>ACADEMY</span></a>'+languageLinks(lang,view,m)+(student?actionForm(lang,"logout",0,t.logout,"button secondary"):"")+'</header><main>'+body+'</main><footer>'+esc(t.private)+' · Bawaba Academy 2027 · <a href="/confidentialite/#'+lang+'">'+esc({ar:'الخصوصية',fr:'Confidentialité',en:'Privacy',es:'Privacidad'}[lang])+'</a></footer></body></html>',status,extra);
+  return html('<!doctype html><html lang="'+lang+'" dir="'+(lang==="ar"?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+' · Bawaba Academy</title><style>'+ACADEMY_CSS+'</style></head><body><header class="top"><a class="brand" href="'+esc(url(lang))+'">BAWABA <span>ACADEMY</span></a>'+languageLinks(lang,view,m)+(student?actionForm(lang,"logout",0,t.logout,"button secondary"):"")+'</header><main>'+body+'</main><footer>'+esc(t.private)+' · Bawaba Academy 2027 · <a href="'+esc(url(lang,"privacy"))+'">'+esc({ar:'الخصوصية',fr:'Confidentialité',en:'Privacy',es:'Privacidad'}[lang])+'</a></footer></body></html>',status,extra);
+}
+
+// Academy-specific technical privacy information; separate from site-wide legal notices.
+// Read-only and public: this view must not load a course, student or admin record.
+function privacyInfo(lang){
+  const copy={
+    ar:["الخصوصية في الأكاديمية","عند تفعيل الحسابات الفردية، يُحفظ الاسم أو الاسم المستعار، ومعرّف الحساب، وبصمة رمز الدخول، والتقدم والنتائج ومحاولة الاختبار الحالية لربطها بحسابك. يستخدم التكوين ملف تعريف ارتباط للدخول؛ سجّل الخروج بعد استخدام جهاز مشترك.","لا تشارك رمز الدخول. يستطيع المسؤول إدارة حسابك والاطلاع على نتائجك وتجديد رمزك أو تعطيله. للاستفسار عن بياناتك أو طلب تصحيحها، تواصل مع إدارة البوابة."],
+    fr:["Confidentialité dans l’Académie","Une fois les comptes individuels activés, le nom ou pseudonyme, l’identifiant du compte, l’empreinte du code d’accès, la progression, les résultats et la tentative en cours sont conservés pour les rattacher au compte. La formation utilise un cookie de session ; déconnectez-vous sur un appareil partagé.","Ne partagez pas votre code. L’administrateur peut gérer votre compte, consulter vos résultats, renouveler votre code ou le désactiver. Pour toute question ou demande de correction de vos données, contactez l’administration de Bawaba."],
+    en:["Privacy in the Academy","When individual accounts are activated, the name or pseudonym, account identifier, access-code hash, progress, results and current quiz attempt are stored and associated with the account. The course uses a session cookie; sign out on shared devices.","Do not share your access code. The administrator can manage your account, view results and rotate or disable your code. Contact the Bawaba administration for questions about your data or to request corrections."],
+    es:["Privacidad en la Academia","Una vez activadas las cuentas individuales, se guardan el nombre o seudónimo, el identificador de cuenta, el hash del código de acceso, el progreso, los resultados y el intento de examen en curso para asociarlos a la cuenta. La formación utiliza una cookie de sesión; cierra sesión en dispositivos compartidos.","No compartas tu código de acceso. La administración puede gestionar tu cuenta, consultar los resultados, renovar tu código o desactivarlo. Contacta con la administración de Bawaba para consultas sobre tus datos o para solicitar correcciones."]
+  }[lang];
+  return page(lang,copy[0],'<div class="card narrow"><h1>'+esc(copy[0])+'</h1><p>'+esc(copy[1])+'</p><p>'+esc(copy[2])+'</p>'+link(url(lang),I18N[lang].back)+'</div>',{view:"privacy"});
 }
 function notice(text,good=false){return '<div class="notice'+(good?' ok':'')+'" role="status">'+esc(text)+'</div>'}
 function errorPage(lang,message,status=400,student=false){return page(lang,I18N[lang].title,'<div class="card narrow">'+notice(message)+link(url(lang),I18N[lang].back)+'</div>',{status,student})}
@@ -455,6 +468,7 @@ export function createHandler({env=process.env,clock=()=>Date.now(),store=backin
     if(req.method==="POST"&&!sameOrigin(req))return html("Forbidden",403);
     const initialLang=locale(u.searchParams.get("lang"));
     let lang=initialLang;
+    if(!isAdmin&&req.method==="GET"&&u.searchParams.get("view")==="privacy")return privacyInfo(lang);
     try{
       const db=await store(),activeValue=await db.get(ACTIVE,{type:"text"});
       if(activeValue!==null&&activeValue!=="v1")return errorPage(lang,I18N[lang].unavailable,503);

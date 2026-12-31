@@ -35,3 +35,7 @@ Object.assign(titles.es, {"/sahara-negociations-secretes/":"El Sáhara entre bas
 Object.assign(titles.fr, {"/algerie-ojaq/":"L’Algérie sous l’Odjak ottoman"});
 Object.assign(titles.en, {"/algerie-ojaq/":"Algeria under the Ottoman Ojaq"});
 Object.assign(titles.es, {"/algerie-ojaq/":"Argelia bajo el Ojaq otomano"});
+
+Object.assign(titles.fr, {"/abdelkrim-khattabi/":"Mohammed ben Abdelkrim El Khattabi : héros du Rif marocain et pionnier de la libération maghrébine"});
+Object.assign(titles.en, {"/abdelkrim-khattabi/":"Mohammed ben Abdelkrim El Khattabi: hero of the Moroccan Rif and pioneer of Maghrebi liberation"});
+Object.assign(titles.es, {"/abdelkrim-khattabi/":"Mohammed ben Abdelkrim El Khattabi: héroe del Rif marroquí y pionero de la liberación magrebí"});

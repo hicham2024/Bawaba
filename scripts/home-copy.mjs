@@ -110,4 +110,3 @@ Object.assign(summaries, {"/sahara-negociations-secretes/":["Une étude document
 
 Object.assign(summaries, {"/algerie-ojaq/":["Étude documentée du monopole du pouvoir, des Kouloughlis, du mezouar et des privilèges militaires et judiciaires.","A documented study of the monopoly of power, the Kouloughlis, the mezouar, and military and judicial privileges.","Estudio documentado del monopolio del poder, los kuluglíes, el mezouar y los privilegios militares y judiciales."]});
 
-Object.assign(summaries, {"/abdelkrim-khattabi/":["Étude documentée de la vie d’Abdelkrim, de la bataille d’Anoual, des correspondances du sultan, de la guerre du Rif et de la libération maghrébine.","A documented study of Abdelkrim’s life, the Battle of Annual, the sultan’s correspondence, the Rif War and Maghrebi liberation.","Estudio documentado de la vida de Abdelkrim, la batalla de Annual, la correspondencia del sultán, la guerra del Rif y la liberación magrebí."]});

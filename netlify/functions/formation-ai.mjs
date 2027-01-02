@@ -378,6 +378,7 @@ function adminPage(active,message="",status=200,extra=""){
   '<div class="card"><h2>1. Importer le programme Academy 2027</h2><p class="muted">Importez uniquement la dernière version JSON validée de la formation ; les cours et les corrigés restent dans le stockage privé. Avant la première activation, préparez et transmettez les codes individuels à toutes les personnes ayant déjà accès (section 2). L’activation remplace le mot de passe collectif par les codes personnels sans supprimer l’ancien fichier.</p>'+formStart("import",'enctype="multipart/form-data"')+tokenField()+field("Fichier JSON Academy 2027 (version validée)","file","file",'accept=".json,application/json"')+'<button class="button block">Activer / mettre à jour le parcours</button></form></div>'+
   '<div class="card"><h2>2. Créer un accès individuel</h2><p class="muted">Un nom ou pseudonyme suffit. Le code est affiché une seule fois ; transmettez-le en privé à l’étudiant. Les résultats restent attachés à son profil.</p>'+formStart("create")+tokenField()+field("Nom / pseudonyme de l’étudiant","name","text",'maxlength="80" autocomplete="off"')+'<button class="button block">Générer le code individuel</button></form></div>'+
   '<div class="card"><h2>3. Suivi des étudiants</h2>'+formStart("list")+tokenField()+'<button class="button block">Afficher les résultats et les accès</button></form></div>'+
+  '<div class="card"><h2>4. Vérifier la version importée / التحقق من الإصدار المستورد</h2><p class="muted">Lecture seule : confirmez la révision et l’empreinte SHA-256 enregistrées à l’import, sans afficher les cours ni les profils étudiants.</p>'+formStart("verify")+tokenField()+'<button class="button block">Vérifier la version importée</button></form></div>'+
   (!active?'<details class="card"><summary>Ancien programme (avant activation uniquement)</summary><p class="muted">Vous pouvez encore importer le fichier HTML original jusqu’à l’activation.</p><form method="post" action="'+ADMIN+'" enctype="multipart/form-data">'+tokenField()+field("Fichier HTML","file","file",'accept=".html,.htm,text/html"')+'<button class="button block">Enregistrer l’ancien contenu</button></form></details>':'')+
   '<div class="toolbar">'+link(ROOT,"Ouvrir la formation")+'</div>';
   return page("fr","Administration",content,{status});
@@ -438,6 +439,13 @@ async function adminHandler(req,db,active,env,clock,legacy){
     const stored=await db.setJSON(STUDENT+id,data,{onlyIfNew:true});
     if(!stored?.modified)return adminPage(active,"Collision de création : réessayez.",409);
     return adminPage(active,"L’accès est prêt.",200,codeReceipt(name,id,c.code));
+  }
+  if(action==="verify"){
+    if(!active)return adminPage(false,"Aucun programme Academy individuel n’est activé.",409);
+    const stored=await db.get(BUNDLE,{type:"json"});
+    if(!stored||!/^[a-f0-9]{64}$/.test(stored.hash||"")||!validateBundle(stored.data))return adminPage(true,"Version importée introuvable ou invalide. Aucune modification effectuée.",503);
+    const receipt='<div class="card"><h2>Version importée — contrôle en lecture seule</h2><p>Révision : <code dir="ltr" style="overflow-wrap:anywhere">'+esc(stored.data.revision)+'</code></p><p>SHA-256 enregistré à l’import : <code dir="ltr" style="overflow-wrap:anywhere">'+esc(stored.hash)+'</code></p><p class="muted">Comparez ces valeurs avec le fichier validé. Ce contrôle ne teste ni la connexion étudiant ni la sauvegarde de sa progression.</p></div>';
+    return adminPage(true,"",200,receipt);
   }
   if(action==="list")return adminPage(active,"",200,adminStudents(await listStudents(db)));
   if(action==="rotate"||action==="revoke"){

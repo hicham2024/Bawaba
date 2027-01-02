@@ -287,13 +287,3 @@
   to = "/zellige-marocain/es/"
   status = 301
   force = true
-
-# Owner's encrypted reading copy. Do not retain or index the gate or payload.
-[[headers]]
-  for = "/abdelkrim-khattabi/*"
-  [headers.values]
-    Cache-Control = "private, no-store"
-    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
-    Referrer-Policy = "no-referrer"
-    X-Frame-Options = "DENY"
-    Content-Security-Policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
